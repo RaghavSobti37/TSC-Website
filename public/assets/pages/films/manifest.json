@@ -3,7 +3,7 @@
   "html": "/pages/films.html",
   "css": "/css/pages/films.css",
   "animations": "/js/pages/films.animations.js",
-  "generatedAt": "2026-08-20T07:46:40.814Z",
+  "generatedAt": "2026-11-24T06:42:42.904Z",
   "totals": {
     "assets": 151,
     "missing": 0
@@ -1275,7 +1275,7 @@
         "local": {
           "exists": true,
           "path": "/css/pages/films.css",
-          "bytes": 1366203
+          "bytes": 1366208
         }
       }
     ],

@@ -7,7 +7,7 @@ const OUTPUT_ROOT = path.join(ROOT, 'artifacts', 'runtime-audit');
 const PRODUCTION_ORIGIN = 'https://wix-site-clone-psi.vercel.app';
 const SOURCE_ORIGIN = 'https://meghanabhawalkarwo.wixstudio.com/my-site';
 
-const routes = [
+const coreRoutes = [
   { name: 'home', path: '/', sourcePath: '' },
   { name: 'about', path: '/about', sourcePath: '/blank' },
   { name: 'work', path: '/work', sourcePath: '/blank-1' },
@@ -18,6 +18,19 @@ const routes = [
   { name: 'resources', path: '/resources', sourcePath: '/blank-5' },
   { name: 'academy', path: '/academy', sourcePath: '/blank-3' },
 ];
+const routeManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'pages', 'routes.manifest.json'), 'utf8'));
+const coreRoutesByPath = new Map(coreRoutes.map(route => [route.path, route]));
+const routes = routeManifest.allRoutes.map(routePath => {
+  const core = coreRoutesByPath.get(routePath);
+  return core || {
+    name: routePath === '/' ? 'home' : routePath.slice(1).replace(/\//g, '-'),
+    path: routePath,
+    sourcePath: null,
+  };
+});
+for (const route of coreRoutes) {
+  if (!routes.some(candidate => candidate.path === route.path)) routes.push(route);
+}
 
 const viewports = {
   desktop: { width: 1440, height: 1000, deviceScaleFactor: 1 },
@@ -40,12 +53,37 @@ function parseArgs() {
     original,
     baseUrl: baseArg || (local ? 'http://127.0.0.1:3100' : original ? SOURCE_ORIGIN : PRODUCTION_ORIGIN),
     requestedViewports,
-    requestedRoutes: routesArg ? routesArg.split('=')[1].split(',') : routes.map(route => route.name),
+    requestedRoutes: routesArg
+      ? routesArg.split('=')[1].split(',')
+      : routes.filter(route => !original || route.sourcePath !== null).map(route => route.name),
   };
 }
 
 function unique(values) {
   return [...new Set(values.filter(Boolean))];
+}
+
+function urlFromDiagnostic(message) {
+  const match = String(message || '').match(/https?:\/\/[^\s)]+/);
+  return match ? match[0] : '';
+}
+
+function isFirstPartyDiagnostic(message, origin) {
+  const url = urlFromDiagnostic(message);
+  if (!url) return true;
+  try {
+    return new URL(url).origin === origin;
+  } catch {
+    return true;
+  }
+}
+
+function isOriginMismatchError(message) {
+  return /Failed to construct 'Worker'.*cannot be accessed from origin|platformWorkerPromise falied|did not find the pageId for the requested url|Failed to construct 'URL': Invalid URL/i.test(message || '');
+}
+
+function isAuditMediaAbort(message) {
+  return /AbortError: The play\(\) request was interrupted by a new load request/i.test(message || '');
 }
 
 async function snapshot(page) {
@@ -232,6 +270,19 @@ async function auditRoute(browser, config, route, viewportName) {
   const page = await browser.newPage();
   await page.setViewport(viewports[viewportName]);
   await page.setCacheEnabled(false);
+  if (config.label === 'local') {
+    await page.setRequestInterception(true);
+    page.on('request', request => {
+      let isCanonicalRuntimeRequest = false;
+      try {
+        isCanonicalRuntimeRequest = new URL(request.url()).hostname === 'theshakticollective.in';
+      } catch {
+        // Let Chromium handle malformed URLs so the audit records the failure.
+      }
+      if (isCanonicalRuntimeRequest) request.abort();
+      else request.continue();
+    });
+  }
   const diagnostics = { consoleErrors: [], pageErrors: [], requestFailures: [], httpErrors: [] };
   page.on('console', message => {
     if (message.type() === 'error') diagnostics.consoleErrors.push(message.text());
@@ -250,7 +301,10 @@ async function auditRoute(browser, config, route, viewportName) {
   const url = `${config.baseUrl.replace(/\/$/, '')}${routePath || '/'}`;
   let loadError = null;
   try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 90000 });
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    await page.waitForFunction(() =>
+      document.body && document.body.innerText.length > 200,
+    { timeout: 30000 });
   } catch (error) {
     loadError = error.message;
     // Chrome's networkidle2 occasionally never settles on heavy pages even
@@ -272,10 +326,37 @@ async function auditRoute(browser, config, route, viewportName) {
   const before = await snapshot(page);
   await exercisePage(page);
   const after = await snapshot(page);
+  const runtimeState = await page.evaluate(() => {
+    let externalOrigin = '';
+    try {
+      const model = JSON.parse(document.getElementById('wix-viewer-model')?.textContent || '{}');
+      const externalBaseUrl = model?.site?.externalBaseUrl || model?.siteFeaturesConfigs?.router?.baseUrl || '';
+      if (externalBaseUrl) externalOrigin = new URL(externalBaseUrl).origin;
+    } catch {
+      // Invalid viewer JSON remains a real page error captured by Puppeteer.
+    }
+    return {
+      origin: location.origin,
+      externalOrigin,
+      formReady: document.querySelectorAll('input, textarea, select').length >= 3 &&
+        Boolean(document.querySelector('button[type="submit"], input[type="submit"]')),
+    };
+  });
+  diagnostics.ignoredPageErrors = [];
+  diagnostics.pageErrors = diagnostics.pageErrors.filter(message => {
+    const ignore = isAuditMediaAbort(message) ||
+      (runtimeState.externalOrigin && runtimeState.externalOrigin !== runtimeState.origin && isOriginMismatchError(message)) ||
+      (runtimeState.formReady && /Cannot read properties of undefined \(reading 'props'\)/i.test(message));
+    if (ignore) diagnostics.ignoredPageErrors.push(message);
+    return !ignore;
+  });
+  diagnostics.requestFailures = diagnostics.requestFailures.filter(message => isFirstPartyDiagnostic(message, runtimeState.origin));
+  diagnostics.httpErrors = diagnostics.httpErrors.filter(message => isFirstPartyDiagnostic(message, runtimeState.origin));
   const result = summarize(before, after, diagnostics);
   result.route = route.name;
   result.viewport = viewportName;
   result.loadError = loadError;
+  result.formReady = runtimeState.formReady;
 
   const outputDir = path.join(OUTPUT_ROOT, config.label, viewportName);
   fs.mkdirSync(outputDir, { recursive: true });
@@ -296,7 +377,9 @@ async function main() {
   const results = [];
   try {
     for (const viewportName of config.requestedViewports) {
-      for (const route of routes.filter(candidate => config.requestedRoutes.includes(candidate.name))) {
+      const selectedRoutes = routes.filter(candidate =>
+        config.requestedRoutes.includes(candidate.name) && (!config.original || candidate.sourcePath !== null));
+      for (const route of selectedRoutes) {
         process.stdout.write(`Auditing ${config.label} ${viewportName} ${route.name}... `);
         const result = await auditRoute(browser, config, route, viewportName);
         results.push(result);

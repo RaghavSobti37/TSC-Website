@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:3100/hanuman-ansh-impact",
+  "title": "Hanuman Ansh | Film Impact Report | The Shakti Collective",
+  "bodyHeight": 6370,
+  "performanceMarks": [],
+  "runtimeResources": [],
+  "counts": {
+    "images": 4,
+    "visibleImages": 3,
+    "videos": 0,
+    "visibleVideos": 0,
+    "motionCandidates": 0,
+    "changedMotion": 0,
+    "completedMotion": 0,
+    "canvases": 0
+  },
+  "brokenImages": [],
+  "brokenVideos": [],
+  "stalledAutoplayVideos": [],
+  "unresolvedMotion": [],
+  "videoResults": [],
+  "motionResults": [],
+  "diagnostics": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "httpErrors": [],
+    "ignoredPageErrors": []
+  },
+  "passed": true,
+  "route": "hanuman-ansh-impact",
+  "viewport": "tablet",
+  "loadError": null,
+  "formReady": false
+}

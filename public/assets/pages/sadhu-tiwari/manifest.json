@@ -1,0 +1,62 @@
+{
+  "page": "sadhu-tiwari",
+  "html": "/pages/sadhu-tiwari.html",
+  "css": "/css/pages/sadhu-tiwari.css",
+  "animations": "/js/pages/sadhu-tiwari.animations.js",
+  "generatedAt": "2026-11-24T06:42:43.098Z",
+  "totals": {
+    "assets": 5,
+    "missing": 0
+  },
+  "assetsByType": {
+    "fonts": [
+      {
+        "type": "fonts",
+        "url": "/assets/mirror/static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/signika/v10/vEFR2_JTCgwQ5ejvG1EmBlprZ0g.woff2",
+        "local": {
+          "exists": true,
+          "path": "/assets/mirror/static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/signika/v10/vEFR2_JTCgwQ5ejvG1EmBlprZ0g.woff2",
+          "bytes": 15528
+        }
+      },
+      {
+        "type": "fonts",
+        "url": "/assets/mirror/static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/signika/v10/vEFU2_JTCgwQ5ejvE-oDE3dJamIe2tI.woff2",
+        "local": {
+          "exists": true,
+          "path": "/assets/mirror/static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/signika/v10/vEFU2_JTCgwQ5ejvE-oDE3dJamIe2tI.woff2",
+          "bytes": 15560
+        }
+      },
+      {
+        "type": "fonts",
+        "url": "/assets/mirror/static.wixstatic.com/ufonts/68aed7_1615e2f9d1214a96a88382b24d67727b/woff/file.woff",
+        "local": {
+          "exists": true,
+          "path": "/assets/mirror/static.wixstatic.com/ufonts/68aed7_1615e2f9d1214a96a88382b24d67727b/woff/file.woff",
+          "bytes": 41676
+        }
+      },
+      {
+        "type": "fonts",
+        "url": "/assets/mirror/static.wixstatic.com/ufonts/68aed7_1615e2f9d1214a96a88382b24d67727b/woff2/file.woff2",
+        "local": {
+          "exists": true,
+          "path": "/assets/mirror/static.wixstatic.com/ufonts/68aed7_1615e2f9d1214a96a88382b24d67727b/woff2/file.woff2",
+          "bytes": 32104
+        }
+      }
+    ],
+    "styles": [
+      {
+        "type": "styles",
+        "url": "/css/pages/sadhu-tiwari.css",
+        "local": {
+          "exists": true,
+          "path": "/css/pages/sadhu-tiwari.css",
+          "bytes": 16980
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:3100/kalki-impact",
+  "title": "Kalki & Past Film IP | Film Impact Report | The Shakti Collective",
+  "bodyHeight": 5406,
+  "performanceMarks": [],
+  "runtimeResources": [],
+  "counts": {
+    "images": 4,
+    "visibleImages": 3,
+    "videos": 0,
+    "visibleVideos": 0,
+    "motionCandidates": 0,
+    "changedMotion": 0,
+    "completedMotion": 0,
+    "canvases": 0
+  },
+  "brokenImages": [],
+  "brokenVideos": [],
+  "stalledAutoplayVideos": [],
+  "unresolvedMotion": [],
+  "videoResults": [],
+  "motionResults": [],
+  "diagnostics": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "httpErrors": [],
+    "ignoredPageErrors": []
+  },
+  "passed": true,
+  "route": "kalki-impact",
+  "viewport": "desktop",
+  "loadError": null,
+  "formReady": false
+}

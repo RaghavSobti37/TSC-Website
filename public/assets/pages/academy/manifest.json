@@ -3,7 +3,7 @@
   "html": "/pages/academy.html",
   "css": "/css/pages/academy.css",
   "animations": "/js/pages/academy.animations.js",
-  "generatedAt": "2026-08-20T07:46:40.721Z",
+  "generatedAt": "2026-11-24T06:42:42.760Z",
   "totals": {
     "assets": 128,
     "missing": 0
@@ -250,7 +250,7 @@
         "local": {
           "exists": true,
           "path": "/js/pages/academy.animations.js",
-          "bytes": 1926
+          "bytes": 2055
         }
       }
     ],
@@ -1041,7 +1041,7 @@
         "local": {
           "exists": true,
           "path": "/css/pages/academy.css",
-          "bytes": 1062562
+          "bytes": 1062567
         }
       }
     ],

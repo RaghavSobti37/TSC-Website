@@ -3,7 +3,7 @@
   "html": "/pages/home.html",
   "css": "/css/pages/home.css",
   "animations": "/js/pages/home.animations.js",
-  "generatedAt": "2026-08-20T07:46:40.853Z",
+  "generatedAt": "2026-11-24T06:42:42.955Z",
   "totals": {
     "assets": 125,
     "missing": 0
@@ -1104,7 +1104,7 @@
         "local": {
           "exists": true,
           "path": "/css/pages/home.css",
-          "bytes": 1464881
+          "bytes": 1464886
         }
       }
     ],

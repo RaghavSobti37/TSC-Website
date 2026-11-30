@@ -3,7 +3,7 @@
   "html": "/pages/yugm.html",
   "css": "/css/pages/yugm.css",
   "animations": "/js/pages/yugm.animations.js",
-  "generatedAt": "2026-08-20T07:46:40.975Z",
+  "generatedAt": "2026-11-24T06:42:43.164Z",
   "totals": {
     "assets": 129,
     "missing": 7
@@ -717,7 +717,7 @@
         "local": {
           "exists": true,
           "path": "/css/pages/yugm.css",
-          "bytes": 1138322
+          "bytes": 1138802
         }
       }
     ],
@@ -728,7 +728,7 @@
         "local": {
           "exists": true,
           "path": "/assets/mirror/static.parastorage.com/services/tag-manager-client/1.1075.0/siteTags.bundle.min.js",
-          "bytes": 9416
+          "bytes": 9417
         }
       },
       {
@@ -827,7 +827,7 @@
         "local": {
           "exists": true,
           "path": "/assets/mirror/static.parastorage.com/services/wix-thunderbolt/dist/main.0c90abca.bundle.min.js",
-          "bytes": 229184
+          "bytes": 229187
         }
       },
       {
@@ -872,7 +872,7 @@
         "local": {
           "exists": true,
           "path": "/assets/mirror/static.parastorage.com/services/wix-thunderbolt/dist/thunderbolt-commons.2de71c69.bundle.min.js",
-          "bytes": 154004
+          "bytes": 154040
         }
       },
       {
@@ -881,7 +881,7 @@
         "local": {
           "exists": true,
           "path": "/assets/mirror/static.parastorage.com/services/wix-thunderbolt/dist/webpack-runtime.c6a0bf45.bundle.min.js",
-          "bytes": 15906
+          "bytes": 15907
         }
       },
       {
@@ -953,7 +953,7 @@
         "local": {
           "exists": true,
           "path": "/js/pages/yugm.animations.js",
-          "bytes": 762
+          "bytes": 780
         }
       }
     ],

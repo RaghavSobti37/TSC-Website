@@ -13,6 +13,12 @@
       "missing": 0
     },
     {
+      "page": "affiliate-apply",
+      "manifest": "/assets/pages/affiliate-apply/manifest.json",
+      "assets": 0,
+      "missing": 0
+    },
+    {
       "page": "affiliate",
       "manifest": "/assets/pages/affiliate/manifest.json",
       "assets": 116,
@@ -209,6 +215,12 @@
       "manifest": "/assets/pages/roots-of-hindustani-classical/manifest.json",
       "assets": 123,
       "missing": 1
+    },
+    {
+      "page": "sadhu-tiwari",
+      "manifest": "/assets/pages/sadhu-tiwari/manifest.json",
+      "assets": 5,
+      "missing": 0
     },
     {
       "page": "start-making-music",

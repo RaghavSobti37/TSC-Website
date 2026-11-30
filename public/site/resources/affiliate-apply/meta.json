@@ -1,0 +1,11 @@
+{
+  "title": "Apply for Affiliate Program",
+  "canonicalRoute": "/affiliate-apply",
+  "pageFile": "pages/affiliate-apply.html",
+  "css": null,
+  "js": null,
+  "section": "resources",
+  "aliases": [
+    "/forms/affiliate"
+  ]
+}

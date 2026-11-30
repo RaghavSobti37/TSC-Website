@@ -4,12 +4,10 @@ const {
   readJsonBody,
   sendJson,
   normalizeIndiaPhone,
+  isValidEmail,
+  isValidPhone,
   trim,
 } = require('./_lib/taskmaster.cjs');
-
-function isEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
 
 module.exports = async function bookCall(req, res) {
   if (req.method === 'OPTIONS') return sendJson(res, 204, {});
@@ -25,8 +23,8 @@ module.exports = async function bookCall(req, res) {
     const time = trim(body.time);
 
     if (!name) return sendJson(res, 400, { success: false, error: 'Name is required' });
-    if (!isEmail(email)) return sendJson(res, 400, { success: false, error: 'Valid email is required' });
-    if (!phone) return sendJson(res, 400, { success: false, error: 'Phone is required' });
+    if (!isValidEmail(email)) return sendJson(res, 400, { success: false, error: 'Valid email is required' });
+    if (!isValidPhone(phone)) return sendJson(res, 400, { success: false, error: 'Valid phone is required' });
     if (!course) return sendJson(res, 400, { success: false, error: 'Course is required' });
     if (!date) return sendJson(res, 400, { success: false, error: 'Date is required' });
     if (!time) return sendJson(res, 400, { success: false, error: 'Time is required' });

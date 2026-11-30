@@ -4,12 +4,10 @@ const {
   readJsonBody,
   sendJson,
   normalizeIndiaPhone,
+  isValidEmail,
+  isValidPhone,
   trim,
 } = require('./_lib/taskmaster.cjs');
-
-function isEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
 
 function buildArtistPathPayload(data) {
   const firstName = trim(data.firstName);
@@ -59,8 +57,8 @@ module.exports = async function artistPath(req, res) {
     const body = typeof req.body === 'object' && req.body ? req.body : await readJsonBody(req);
     const payload = buildArtistPathPayload(body);
     if (!payload.fullName) return sendJson(res, 400, { success: false, error: 'Name is required' });
-    if (!isEmail(payload.email)) return sendJson(res, 400, { success: false, error: 'Valid email is required' });
-    if (!payload.mobile) return sendJson(res, 400, { success: false, error: 'Mobile number is required' });
+    if (!isValidEmail(payload.email)) return sendJson(res, 400, { success: false, error: 'Valid email is required' });
+    if (!isValidPhone(payload.mobile)) return sendJson(res, 400, { success: false, error: 'Valid mobile number is required' });
 
     const secret = (process.env.ARTIST_PATH_WEBHOOK_SECRET || '').trim();
     if (!secret) {

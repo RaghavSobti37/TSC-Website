@@ -3,6 +3,10 @@ const assert = require('assert');
 const bookCall = require('../api/book-call');
 const artistQuery = require('../api/query');
 const artistPath = require('../api/artist-path');
+const leads = require('../api/leads');
+const newsletter = require('../api/newsletter');
+const reviews = require('../api/reviews');
+const reviews02 = require('../api/reviews02');
 
 function makeRes() {
   return {
@@ -69,13 +73,47 @@ async function rejectsMissingSecret(name, handler, secretKey, body) {
   process.env[secretKey] = original;
 }
 
+async function rejectsInvalidField(name, handler, body) {
+  let called = false;
+  global.fetch = async () => {
+    called = true;
+    return { ok: true, status: 200, json: async () => ({ success: true }) };
+  };
+
+  const res = await call(handler, body);
+  assert.strictEqual(res.statusCode, 400, `${name} should reject invalid field`);
+  assert.strictEqual(called, false, `${name} should not call webhook for invalid field`);
+}
+
+const validLead = {
+  userType: 'Artist',
+  name: 'Form Audit',
+  email: 'audit+lead@example.com',
+  phone: '9876543210',
+  message: 'Please contact me',
+};
+
+const validReview = {
+  firstName: 'Form',
+  lastName: 'Audit',
+  registeredMobile: '9876543210',
+  registeredEmail: 'audit+review@example.com',
+  oneLineExperience: 'Useful class',
+  improvementSuggestion: 'More examples',
+};
+
 async function main() {
   process.env.BOOK_CALL_WEBHOOK_SECRET = 'test-secret';
   process.env.ARTIST_ENQUIRY_WEBHOOK_SECRET = 'test-secret';
   process.env.ARTIST_PATH_WEBHOOK_SECRET = 'test-secret';
+  process.env.NEWSLETTER_WEBHOOK_SECRET = 'test-secret';
+  process.env.MASTERCLASS_REVIEW_WEBHOOK_SECRET = 'test-secret';
   process.env.TASKMASTER_WEBHOOK_URL = 'https://example.test/book-call';
   process.env.TASKMASTER_ARTIST_ENQUIRY_WEBHOOK_URL = 'https://example.test/artist-query';
   process.env.TASKMASTER_ARTIST_PATH_WEBHOOK_URL = 'https://example.test/artist-path';
+  process.env.TASKMASTER_CONTACT_LEAD_WEBHOOK_URL = 'https://example.test/leads';
+  process.env.TASKMASTER_NEWSLETTER_WEBHOOK_URL = 'https://example.test/newsletter';
+  process.env.TASKMASTER_MASTERCLASS_REVIEW_WEBHOOK_URL = 'https://example.test/reviews';
 
   await rejectsInvalidBeforeWebhook('book-call', bookCall, {
     name: '',
@@ -96,6 +134,25 @@ async function main() {
     email: 'bad',
     mobile: '',
   });
+  await rejectsInvalidBeforeWebhook('leads', leads, {});
+  await rejectsInvalidBeforeWebhook('newsletter', newsletter, {});
+  await rejectsInvalidBeforeWebhook('reviews', reviews, {});
+  await rejectsInvalidBeforeWebhook('reviews02', reviews02, {});
+
+  await rejectsInvalidField('leads invalid email', leads, { ...validLead, email: 'not-an-email' });
+  await rejectsInvalidField('leads invalid phone', leads, { ...validLead, phone: '123' });
+  await rejectsInvalidField('book-call invalid phone', bookCall, {
+    name: 'Form Audit', email: 'audit+call@example.com', phone: '123',
+    course: 'Composition', date: '2026-12-01', time: '03:00 PM',
+  });
+  await rejectsInvalidField('book-an-artist invalid phone', artistQuery, {
+    name: 'Form Audit', email: 'audit+artist@example.com', phone: '123',
+  });
+  await rejectsInvalidField('artist-path invalid phone', artistPath, {
+    firstName: 'Form', lastName: 'Audit', email: 'audit+path@example.com', mobile: '123',
+  });
+  await rejectsInvalidField('reviews invalid email', reviews, { ...validReview, registeredEmail: 'not-an-email' });
+  await rejectsInvalidField('reviews invalid phone', reviews, { ...validReview, registeredMobile: '123' });
 
   await acceptsValid('book-call', bookCall, {
     name: 'Form Audit',
@@ -138,6 +195,25 @@ async function main() {
     assert.strictEqual(payload.mobile, '+919876543210');
     assert.strictEqual(payload.artistIdentity, 'Composer');
   });
+  await acceptsValid('leads', leads, validLead, (payload) => {
+    assert.strictEqual(payload.email, 'audit+lead@example.com');
+    assert.strictEqual(payload.phone, '+919876543210');
+    assert.strictEqual(payload.sourceSite, 'tsc-website');
+  });
+  await acceptsValid('newsletter', newsletter, {
+    email: 'Audit+Newsletter@Example.COM',
+  }, (payload) => {
+    assert.strictEqual(payload.email, 'audit+newsletter@example.com');
+    assert.strictEqual(payload.sourceSite, 'tsc-website');
+  });
+  await acceptsValid('reviews', reviews, validReview, (payload) => {
+    assert.strictEqual(payload.registeredEmail, 'audit+review@example.com');
+    assert.strictEqual(payload.registeredMobile, '+919876543210');
+    assert.strictEqual(payload.campaign, 'review01');
+  });
+  await acceptsValid('reviews02', reviews02, validReview, (payload) => {
+    assert.strictEqual(payload.campaign, 'review02');
+  });
 
   await rejectsMissingSecret('book-call', bookCall, 'BOOK_CALL_WEBHOOK_SECRET', {
     name: 'Form Audit',
@@ -158,8 +234,14 @@ async function main() {
     email: 'audit+path@example.com',
     mobile: '9876543210',
   });
+  await rejectsMissingSecret('leads', leads, 'ARTIST_ENQUIRY_WEBHOOK_SECRET', validLead);
+  await rejectsMissingSecret('newsletter', newsletter, 'NEWSLETTER_WEBHOOK_SECRET', {
+    email: 'audit+newsletter@example.com',
+  });
+  await rejectsMissingSecret('reviews', reviews, 'MASTERCLASS_REVIEW_WEBHOOK_SECRET', validReview);
+  await rejectsMissingSecret('reviews02', reviews02, 'MASTERCLASS_REVIEW_WEBHOOK_SECRET', validReview);
 
-  console.log('three visible forms: validation + webhook payloads pass');
+  console.log('all seven form APIs: validation + secret boundaries pass');
 }
 
 main().catch((err) => {

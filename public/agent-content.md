@@ -1,6 +1,6 @@
 # The Shakti Collective Agent Content
 
-Generated: 2026-08-24
+Generated: 2026-11-24
 Canonical site: https://theshakticollective.in
 
 ## Routes

@@ -1,0 +1,12 @@
+{
+  "page": "affiliate-apply",
+  "html": "/pages/affiliate-apply.html",
+  "css": "/css/pages/affiliate-apply.css",
+  "animations": "/js/pages/affiliate-apply.animations.js",
+  "generatedAt": "2026-11-24T06:42:42.761Z",
+  "totals": {
+    "assets": 0,
+    "missing": 0
+  },
+  "assetsByType": {}
+}

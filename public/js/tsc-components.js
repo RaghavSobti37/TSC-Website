@@ -870,7 +870,7 @@
           shell.style[prop] = value;
         }
       });
-    } catch (err) {}
+    } catch (err) { }
     original.setAttribute('aria-hidden', 'true');
     document.body.classList.add('tsc-about-mobile-films-mounted');
   }
@@ -928,7 +928,7 @@
           shell.style[prop] = value;
         }
       });
-    } catch (err) {}
+    } catch (err) { }
     original.setAttribute('aria-hidden', 'true');
     document.body.classList.add('tsc-artist-path-audience-mounted');
   }
@@ -2291,7 +2291,7 @@
       textEl.textContent = 'Select';
       textEl.style.color = '#7d7a75';
     }
-    trigger.addEventListener('click', function(e) {
+    trigger.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
       var existingMenu = dd.querySelector('.native-dropdown-menu');
@@ -2300,14 +2300,14 @@
         trigger.setAttribute('aria-expanded', 'false');
         return;
       }
-      document.querySelectorAll('.native-dropdown-menu').forEach(function(m) { m.remove(); });
+      document.querySelectorAll('.native-dropdown-menu').forEach(function (m) { m.remove(); });
       var menu = document.createElement('div');
       menu.className = 'native-dropdown-menu';
-      optionsList.forEach(function(opt) {
+      optionsList.forEach(function (opt) {
         var item = document.createElement('div');
         item.className = 'native-dropdown-item';
         item.textContent = opt;
-        item.addEventListener('click', function(ev) {
+        item.addEventListener('click', function (ev) {
           ev.stopPropagation();
           if (textEl) {
             textEl.textContent = opt;
@@ -2377,7 +2377,7 @@
 
     // 1. Text & Email & Tel & Textarea inputs
     var textInputs = wixForm.querySelectorAll('input, textarea');
-    textInputs.forEach(function(input) {
+    textInputs.forEach(function (input) {
       function updateState() {
         var root = input.closest('[data-hook="text-field-root"]') || input.closest('.s__72lfJk') || input;
         if (root) {
@@ -2393,7 +2393,7 @@
 
     // 2. Checkbox option wrappers (e.g. Course selection on /book-a-call)
     var boxWrappers = wixForm.querySelectorAll('[data-hook="box-selection-option-wrapper"]');
-    boxWrappers.forEach(function(wrapper) {
+    boxWrappers.forEach(function (wrapper) {
       var cb = wrapper.querySelector('input[type="checkbox"]');
       function toggleCheckbox(checked) {
         if (typeof checked !== 'boolean') checked = wrapper.getAttribute('data-checked') !== 'true';
@@ -2404,14 +2404,14 @@
           cb.dispatchEvent(new Event('change', { bubbles: true }));
         }
       }
-      wrapper.addEventListener('click', function(e) {
+      wrapper.addEventListener('click', function (e) {
         if (e.target !== cb) {
           e.preventDefault();
           toggleCheckbox();
         }
       });
       if (cb) {
-        cb.addEventListener('change', function() {
+        cb.addEventListener('change', function () {
           wrapper.setAttribute('data-checked', cb.checked ? 'true' : 'false');
         });
       }
@@ -2419,10 +2419,10 @@
 
     // 2b. Checkbox groups (e.g. Logistics on /book-an-artist) — single-select UX
     var checkboxGroups = wixForm.querySelectorAll('[data-field-type="CHECKBOX_GROUP"]');
-    checkboxGroups.forEach(function(group) {
+    checkboxGroups.forEach(function (group) {
       var wrappers = group.querySelectorAll('[data-hook^="checkbox-"]');
       function syncGroupSelection(activeWrapper) {
-        wrappers.forEach(function(other) {
+        wrappers.forEach(function (other) {
           var otherCb = other.querySelector('input[type="checkbox"]');
           var isActive = other === activeWrapper;
           other.setAttribute('data-checked', isActive ? 'true' : 'false');
@@ -2437,19 +2437,19 @@
           delete group.dataset.selectedValue;
         }
       }
-      wrappers.forEach(function(wrapper) {
+      wrappers.forEach(function (wrapper) {
         var cb = wrapper.querySelector('input[type="checkbox"]');
         wrapper.style.cursor = 'pointer';
         function isWrapperSelected(target) {
           return target.classList.contains('is-selected') || target.getAttribute('data-checked') === 'true' || !!(cb && cb.checked);
         }
-        wrapper.addEventListener('click', function(e) {
+        wrapper.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
           syncGroupSelection(isWrapperSelected(wrapper) ? null : wrapper);
         });
         if (cb) {
-          cb.addEventListener('change', function() {
+          cb.addEventListener('change', function () {
             if (!cb.checked) {
               wrapper.setAttribute('data-checked', 'false');
               wrapper.classList.remove('is-selected');
@@ -2463,10 +2463,10 @@
 
     // 3. Radio buttons (e.g. Artist selection on /book-an-artist)
     var radioWrappers = wixForm.querySelectorAll('.siroRCe, [data-hook="core-radio-button"]');
-    radioWrappers.forEach(function(wrapper) {
+    radioWrappers.forEach(function (wrapper) {
       var radio = wrapper.querySelector('input[type="radio"]');
       var radioName = radio ? radio.name : null;
-      wrapper.addEventListener('click', function(e) {
+      wrapper.addEventListener('click', function (e) {
         if (e.target !== radio) {
           e.preventDefault();
           if (radio) {
@@ -2476,7 +2476,7 @@
         }
         if (radioName) {
           var groupRadios = wixForm.querySelectorAll('input[type="radio"][name="' + radioName + '"]');
-          groupRadios.forEach(function(r) {
+          groupRadios.forEach(function (r) {
             var w = r.closest('.siroRCe') || r.closest('[data-hook="core-radio-button"]');
             if (w) {
               w.setAttribute('data-checked', r.checked ? 'true' : 'false');
@@ -2489,7 +2489,7 @@
 
     // 4. Dropdowns (e.g. Type of Engagement on /book-an-artist)
     var dropdownWrappers = wixForm.querySelectorAll('[data-field-type="DROPDOWN"]');
-    dropdownWrappers.forEach(function(dd) {
+    dropdownWrappers.forEach(function (dd) {
       var fieldLabel = dd.closest('.GLWhGq') ? dd.closest('.GLWhGq').querySelector('.shszO9W') : null;
       var labelText = (fieldLabel ? fieldLabel.textContent.trim() : '').toLowerCase();
       var optionsList = ['Select'];
@@ -2508,15 +2508,15 @@
     });
 
     // 4b. Month dropdown inside DATE_INPUT (e.g. When? on /book-an-artist)
-    wixForm.querySelectorAll('[data-field-type="DATE_INPUT"] [data-hook="MONTH"]').forEach(function(monthRoot) {
+    wixForm.querySelectorAll('[data-field-type="DATE_INPUT"] [data-hook="MONTH"]').forEach(function (monthRoot) {
       bindNativeDropdownMenu(monthRoot, MONTH_OPTIONS);
     });
 
     if (!wixForm.dataset.tscDropdownDismissBound) {
       wixForm.dataset.tscDropdownDismissBound = 'true';
-      document.addEventListener('click', function() {
-        document.querySelectorAll('.native-dropdown-menu').forEach(function(m) { m.remove(); });
-        document.querySelectorAll('[data-hook="dropdown-base"][aria-expanded="true"]').forEach(function(trigger) {
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.native-dropdown-menu').forEach(function (m) { m.remove(); });
+        document.querySelectorAll('[data-hook="dropdown-base"][aria-expanded="true"]').forEach(function (trigger) {
           trigger.setAttribute('aria-expanded', 'false');
         });
       });
@@ -2524,7 +2524,7 @@
 
     // 5. Date Picker (e.g. /book-a-call)
     var dateFields = wixForm.querySelectorAll('[data-field-type="DATE_PICKER"]');
-    dateFields.forEach(function(df) {
+    dateFields.forEach(function (df) {
       // The Wix DOM renders two elements with data-hook="date-picker-input": the
       // wrapper box (a DIV, no .value) and the actual text input nested inside.
       // Always target the real input so the picked date is visible and readable.
@@ -2564,7 +2564,7 @@
 
       function triggerDatePicker() {
         if (typeof hiddenDate.showPicker === 'function') {
-          try { hiddenDate.showPicker(); return; } catch(err){}
+          try { hiddenDate.showPicker(); return; } catch (err) { }
         }
         hiddenDate.focus();
         hiddenDate.click();
@@ -2576,12 +2576,12 @@
         dateInput.addEventListener('click', triggerDatePicker);
       }
       if (calButton) {
-        calButton.addEventListener('click', function(e) {
+        calButton.addEventListener('click', function (e) {
           e.preventDefault();
           triggerDatePicker();
         });
       }
-      hiddenDate.addEventListener('change', function() {
+      hiddenDate.addEventListener('change', function () {
         if (hiddenDate.value) {
           if (dateInput) {
             dateInput.value = hiddenDate.value;
@@ -2595,7 +2595,7 @@
 
     // 6. Time Input (e.g. /book-a-call)
     var timeFields = wixForm.querySelectorAll('[data-field-type="TIME_INPUT"]');
-    timeFields.forEach(function(tf) {
+    timeFields.forEach(function (tf) {
       var hoursInput = tf.querySelector('[data-hook="hours"]');
       var minutesInput = tf.querySelector('[data-hook="minutes"]');
       var ampmBtn = tf.querySelector('[data-hook="ampm"]');
@@ -2659,7 +2659,7 @@
       if (minutesInput && !minutesInput.value) minutesInput.placeholder = '00';
 
       if (ampmBtn) {
-        ampmBtn.addEventListener('click', function(e) {
+        ampmBtn.addEventListener('click', function (e) {
           e.preventDefault();
           var label = ampmBtn.querySelector('.sezcxt9') || ampmBtn;
           var current = (label.textContent || '').trim().toUpperCase();
@@ -2670,7 +2670,7 @@
       }
 
       if (hoursInput) {
-        hoursInput.addEventListener('input', function() {
+        hoursInput.addEventListener('input', function () {
           hoursInput.value = hoursInput.value.replace(/[^0-9]/g, '').slice(0, 2);
           if (hoursInput.value.length === 2 && minutesInput) {
             minutesInput.focus();
@@ -2678,7 +2678,7 @@
         });
       }
       if (minutesInput) {
-        minutesInput.addEventListener('input', function() {
+        minutesInput.addEventListener('input', function () {
           minutesInput.value = minutesInput.value.replace(/[^0-9]/g, '').slice(0, 2);
         });
       }
@@ -2723,7 +2723,7 @@
         var timeZone = timezoneForCountryCode(readBookCallCountryCode(wixForm));
 
         var checkedCourses = [];
-        wixForm.querySelectorAll('[data-hook="form-field-which_course_are_you_interested_in"] [data-checked="true"]').forEach(function(item) {
+        wixForm.querySelectorAll('[data-hook="form-field-which_course_are_you_interested_in"] [data-checked="true"]').forEach(function (item) {
           checkedCourses.push(item.getAttribute('data-id') || item.textContent.trim());
         });
 
@@ -2785,7 +2785,7 @@
         var phoneInput = wixForm.querySelector('[data-hook="form-field-phone_9f79"] input');
         var engagementDd = wixForm.querySelector('[data-hook="form-field-type_of_engagement"]');
         var artistRadio = wixForm.querySelector('[data-hook="form-field-select_artist_talent"] [data-checked="true"]');
-        
+
         var natureInput = wixForm.querySelector('[data-hook="form-field-nature_of_project"] input, [data-hook="form-field-nature_of_project"] textarea, textarea[aria-label*="Nature"]');
         var scaleInput = wixForm.querySelector('[data-hook="form-field-expected_scale_reach"] input, input[aria-label*="Scale"]');
         var logisticsGroup = wixForm.querySelector('[data-hook="form-field-logistics_provided"]');
@@ -2894,41 +2894,41 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-      .then(function(res) {
-        return res.json().then(function(data) {
-          return { ok: res.ok, data: data };
-        });
-      })
-      .then(function(result) {
-        if (result.ok && result.data && result.data.success !== false) {
-          showFeedback(result.data.message || 'Thank you! We have received your submission.', true);
-          if (submitSpan) submitSpan.textContent = 'Submitted ✓';
-          wixForm.reset();
-        } else {
-          var err = (result.data && result.data.error) || 'Submission failed. Please try again.';
-          showFeedback(err, false);
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok && result.data && result.data.success !== false) {
+            showFeedback(result.data.message || 'Thank you! We have received your submission.', true);
+            if (submitSpan) submitSpan.textContent = 'Submitted ✓';
+            wixForm.reset();
+          } else {
+            var err = (result.data && result.data.error) || 'Submission failed. Please try again.';
+            showFeedback(err, false);
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              if (submitSpan) submitSpan.textContent = originalBtnText;
+            }
+          }
+        })
+        .catch(function (err) {
+          showFeedback('Network error. Please try again.', false);
           if (submitBtn) {
             submitBtn.disabled = false;
             if (submitSpan) submitSpan.textContent = originalBtnText;
           }
-        }
-      })
-      .catch(function(err) {
-        showFeedback('Network error. Please try again.', false);
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          if (submitSpan) submitSpan.textContent = originalBtnText;
-        }
-      });
+        });
     }
 
     if (submitBtn) {
-      submitBtn.addEventListener('click', function(e) {
+      submitBtn.addEventListener('click', function (e) {
         e.preventDefault();
         handleNativeSubmit();
       });
     }
-    wixForm.addEventListener('submit', function(e) {
+    wixForm.addEventListener('submit', function (e) {
       e.preventDefault();
       handleNativeSubmit();
     });
@@ -5137,12 +5137,12 @@
     if (bio) {
       var paragraphs = bio.querySelectorAll('p');
       if (paragraphs[0]) paragraphs[0].textContent = 'Singer, composer, lyricist and music director bringing India’s devotional heritage and regional folk soul into contemporary cinema and live performance.';
-      if (paragraphs[1]) paragraphs[1].textContent = 'The voice behind Hanuman Ansh’s “Jab Zid Par Aa Gayi Parvati” and Best Music Director at the Jagran Film Festival Awards 2026.';
+      if (paragraphs[1]) paragraphs[1].textContent = 'The voice behind Hanuman Ansh’s “Parvati” and Best Music Director at the Jagran Film Festival Awards 2026.';
     }
     var img = card.querySelector('#comp-sdhtw8rsv img');
     if (img) {
       img.removeAttribute('srcset');
-      img.setAttribute('src', 'https://i.ytimg.com/vi/Mri6_BCaUpk/maxresdefault.jpg');
+      img.setAttribute('src', 'https://i.ytimg.com/vi/xpUh21LdPuI/maxresdefault.jpg');
       img.setAttribute('alt', 'Sadhu Tiwari performing live');
       img.style.objectPosition = '22% 40%';
       var wow = img.closest('wow-image');
@@ -5316,7 +5316,7 @@
         }
         Object.keys(value).forEach(function (key) { walk(value[key], depth + 1); });
       })(JSON.parse(node.textContent || '{}'), 0);
-    } catch (e) {}
+    } catch (e) { }
     return resourceLinks;
   }
 

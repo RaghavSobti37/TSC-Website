@@ -1,8 +1,11 @@
 /**
- * POST smoke-test all website form APIs (local serve-mirror or Vercel).
- * Usage: node scripts/test-forms-webhooks.cjs [baseUrl]
+ * Safely smoke-test all website form APIs with an invalid payload.
+ * A real submission requires the explicit --submit flag.
+ * Usage: node scripts/test-forms-webhooks.cjs [baseUrl] [--submit]
  */
-const base = (process.argv[2] || 'http://127.0.0.1:3000').replace(/\/$/, '');
+const submit = process.argv.includes('--submit');
+const baseArg = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+const base = (baseArg || 'https://theshakticollective.in').replace(/\/$/, '');
 const stamp = Date.now();
 const tomorrow = new Date(Date.now() + 86400000 * 2);
 const dateStr = tomorrow.toISOString().slice(0, 10);
@@ -110,7 +113,7 @@ async function run() {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(c.body),
+        body: JSON.stringify(submit ? c.body : {}),
       });
       const text = await res.text();
       let json = null;
@@ -119,17 +122,15 @@ async function run() {
       } catch {
         json = { raw: text.slice(0, 200) };
       }
-      const ok = res.status >= 200 && res.status < 300 && (json.success === true || json.ok === true || !('success' in (json || {})));
-      // Prefer explicit success flag when present
-      const pass = res.ok && (json.success === true || json.success === undefined);
+      const pass = submit
+        ? res.status === 200 && json && json.success === true
+        : res.status === 400 && json && typeof json.error === 'string' && json.error.length > 0;
       results.push({
         name: c.name,
         status: res.status,
-        pass: Boolean(pass && json && (json.success === true || json.message)),
+        pass: Boolean(pass),
         body: json,
       });
-      // More accurate: require success:true from our API handlers
-      results[results.length - 1].pass = res.status === 200 && json && json.success === true;
       console.log(`${results[results.length - 1].pass ? 'OK' : 'FAIL'}\t${c.name}\t${res.status}\t${JSON.stringify(json).slice(0, 160)}`);
     } catch (err) {
       results.push({ name: c.name, status: 0, pass: false, body: { error: String(err.message || err) } });
@@ -137,7 +138,7 @@ async function run() {
     }
   }
   const failed = results.filter((r) => !r.pass);
-  console.log(`FORMS ${results.length - failed.length}/${results.length} pass`);
+  console.log(`FORMS ${results.length - failed.length}/${results.length} ${submit ? 'submission' : 'safe validation'} checks pass`);
   process.exit(failed.length ? 1 : 0);
 }
 

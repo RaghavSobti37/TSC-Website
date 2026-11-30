@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:3100/affiliate-apply",
+  "title": "Apply for Affiliate Program | TSC Academy",
+  "bodyHeight": 1966,
+  "performanceMarks": [],
+  "runtimeResources": [],
+  "counts": {
+    "images": 2,
+    "visibleImages": 2,
+    "videos": 0,
+    "visibleVideos": 0,
+    "motionCandidates": 0,
+    "changedMotion": 0,
+    "completedMotion": 0,
+    "canvases": 0
+  },
+  "brokenImages": [],
+  "brokenVideos": [],
+  "stalledAutoplayVideos": [],
+  "unresolvedMotion": [],
+  "videoResults": [],
+  "motionResults": [],
+  "diagnostics": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "httpErrors": [],
+    "ignoredPageErrors": []
+  },
+  "passed": true,
+  "route": "affiliate-apply",
+  "viewport": "tablet",
+  "loadError": null,
+  "formReady": true
+}

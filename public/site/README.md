@@ -40,6 +40,7 @@ Readable index of every canonical public page. Real HTML lives in `public/pages/
 - [Artist Path](./artists/artist-path/) - `/artist-path` -> `pages/artist-path.html`
 - [Harshad Duhita](./artists/roster/harshad-duhita/) - `/harshad-duhita` -> `pages/harshad-duhita.html`
 - [Mohit Shankar](./artists/roster/mohit-shankar/) - `/mohit-shankar` -> `pages/mohit-shankar.html`
+- [Sadhu Tiwari](./artists/roster/sadhu-tiwari/) - `/sadhu-tiwari` -> `pages/sadhu-tiwari.html`
 - [YUGM](./artists/roster/yugm/) - `/yugm` -> `pages/yugm.html`
 
 ### films

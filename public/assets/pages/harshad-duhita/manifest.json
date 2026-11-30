@@ -3,7 +3,7 @@
   "html": "/pages/harshad-duhita.html",
   "css": "/css/pages/harshad-duhita.css",
   "animations": "/js/pages/harshad-duhita.animations.js",
-  "generatedAt": "2026-08-20T07:46:40.837Z",
+  "generatedAt": "2026-11-24T06:42:42.934Z",
   "totals": {
     "assets": 119,
     "missing": 7
@@ -944,7 +944,7 @@
         "local": {
           "exists": true,
           "path": "/js/pages/harshad-duhita.animations.js",
-          "bytes": 2990
+          "bytes": 3081
         }
       }
     ],

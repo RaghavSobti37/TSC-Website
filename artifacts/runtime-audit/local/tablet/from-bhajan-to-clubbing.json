@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:3100/from-bhajan-to-clubbing",
+  "title": "From Bhajan to Clubbing, From Mythology to Cinema | The Shakti Collective",
+  "bodyHeight": 3026,
+  "performanceMarks": [],
+  "runtimeResources": [],
+  "counts": {
+    "images": 3,
+    "visibleImages": 3,
+    "videos": 0,
+    "visibleVideos": 0,
+    "motionCandidates": 0,
+    "changedMotion": 0,
+    "completedMotion": 0,
+    "canvases": 0
+  },
+  "brokenImages": [],
+  "brokenVideos": [],
+  "stalledAutoplayVideos": [],
+  "unresolvedMotion": [],
+  "videoResults": [],
+  "motionResults": [],
+  "diagnostics": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "httpErrors": [],
+    "ignoredPageErrors": []
+  },
+  "passed": true,
+  "route": "from-bhajan-to-clubbing",
+  "viewport": "tablet",
+  "loadError": null,
+  "formReady": false
+}

@@ -7,6 +7,13 @@
 - **HTML:** `pages/sadhu-tiwari.html`
 - **Section:** `artists`
 - **Aliases:** `/artists/sadhu-tiwari`
-- **Link hub:** `/links/sadhu-tiwari` (`links/sadhu-tiwari.html`)
 
-See `content.md` for the page copy.
+## Page content
+
+_No structured copy mapped for this route yet._
+
+## Discovery
+
+- [llms.txt](https://theshakticollective.in/llms.txt)
+- [llms-full.txt](https://theshakticollective.in/llms-full.txt)
+- [sitemap.xml](https://theshakticollective.in/sitemap.xml)

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tsc-sadhu",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\ragha\\OneDrive\\Desktop\\TSC Platform\\website\\TSC-Website-sadhu\\scripts\\serve-mirror.js", "3210"],
+      "port": 3210
+    }
+  ]
+}

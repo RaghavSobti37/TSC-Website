@@ -4,6 +4,8 @@ const {
   readJsonBody,
   sendJson,
   normalizeIndiaPhone,
+  isValidEmail,
+  isValidPhone,
   trim,
 } = require('./_lib/taskmaster.cjs');
 
@@ -37,8 +39,8 @@ module.exports = async function leads(req, res) {
 
     if (!payload.userType) return sendJson(res, 400, { success: false, error: 'User type is required' });
     if (!payload.name) return sendJson(res, 400, { success: false, error: 'Name is required' });
-    if (!payload.email) return sendJson(res, 400, { success: false, error: 'Email is required' });
-    if (!payload.phone) return sendJson(res, 400, { success: false, error: 'Phone is required' });
+    if (!isValidEmail(payload.email)) return sendJson(res, 400, { success: false, error: 'Valid email is required' });
+    if (!isValidPhone(payload.phone)) return sendJson(res, 400, { success: false, error: 'Valid phone is required' });
     if (!payload.message) return sendJson(res, 400, { success: false, error: 'Message is required' });
 
     const secret = (process.env.ARTIST_ENQUIRY_WEBHOOK_SECRET || '').trim();

@@ -21,7 +21,7 @@ module.exports = [
       'His live performances go beyond a conventional concert: an immersive, high-energy experience where devotion, emotion and collective celebration bring audiences closer to the Divine.',
     highlights: [
       'Best Music Director, Jagran Film Festival Awards 2026 (Hanuman Ansh)',
-      '364M+ YouTube Music plays on “Jab Zid Par Aa Gayi Parvati”',
+      '364M+ YouTube Music plays on “Parvati”',
       '4.4M+ monthly listeners on Spotify',
     ],
     formats: [

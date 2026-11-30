@@ -1,5 +1,6 @@
 const auth = require('../_lib/adminAuth.cjs');
 const db = require('../_lib/newsletterDb.cjs');
+const adminEnquiries = require('../_lib/adminEnquiries.cjs');
 
 function csvCell(value) {
   let s = value == null ? '' : String(value);
@@ -8,9 +9,11 @@ function csvCell(value) {
 }
 
 module.exports = async function adminSubscribers(req, res) {
+  const url = new URL(req.url, 'http://local');
+  // /api/admin/enquiries is rewritten here (one function instead of two).
+  if (url.pathname.endsWith('/enquiries') || url.searchParams.get('kind') === 'bookings') return adminEnquiries(req, res);
   if (!auth.isAuthenticated(req)) return auth.json(res, 401, { error: 'Not signed in' });
   if (!db.isConfigured()) return auth.json(res, 503, { error: 'Newsletter database is not configured' });
-  const url = new URL(req.url, 'http://local');
   try {
     if (req.method === 'GET') {
       const q = url.searchParams.get('q') || '';

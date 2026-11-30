@@ -5097,6 +5097,11 @@
   ensureStylesheet('/css/pages/yugm-fixes.css?v=yugm-hero-exact-1');
   ensureStylesheet('/css/tsc-desktop-nav-lock.css?v=nav-lock-noop-1');
   ensureStylesheet('/css/tsc-brand-card.css');
+  // Vercel Web Analytics: page views per page (production only; enable it in the Vercel project).
+  if (/(^|\.)theshakticollective\.in$/.test(location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    ensureScript('/_vercel/insights/script.js');
+  }
   ensureScript('/js/tsc-brand-cards.js?v=films-card-copy-1');
   // Play paused Wix enter/loop motions + slideshow word-swap (all viewports).
   ensureStylesheet('/css/tsc-wix-motion.css?v=hero-word-single-1');
@@ -5196,6 +5201,9 @@
     '/academy': {
       'comp-mpjxxery4': '/music-production'
     },
+    // Artist hero "Book for Events" -> the artist's own booking page.
+    '/sadhu-tiwari': { 'comp-mqhqa6yj': '/book/sadhu-tiwari' },
+    '/yugm': { 'comp-mqhqa6yj': '/book/yugm' },
     '/harshad-duhita': { 'comp-mq7lgwyt': '/book-an-artist?artist=Harshad%20and%20Duhita%20Golesar' },
     '/mohit-shankar': { 'comp-mq7lgwyt': '/book-an-artist?artist=Mohit%20Shankar' }
   };

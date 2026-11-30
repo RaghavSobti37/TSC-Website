@@ -460,6 +460,20 @@
 <style id="tsc-sadhu-yugm-template">
   #comp-mqhqa6y3, #comp-mqhqa6wg { width: max-content !important; max-width: calc(100vw - 32px) !important; }
   #comp-mqhqa6yx h2 { white-space: nowrap !important; font-size: clamp(30px, 3.2vw, 48px) !important; }
+  #comp-mqhqa6yk4 { display: none !important; }
+  /* The longer intro moves up into the space the badge left, clear of the buttons (hero scales with width). */
+  #comp-mqhqa6yf { position: relative !important; top: -8vw !important; }
+  #comp-mqhqa6z85, #comp-mqhqa6z85 * { white-space: nowrap !important; }
+  /* Phones/tablets stack the milestones in one column. Flatten their wrapper so the
+     heading comes first and the milestones read Best Music Director > 364M > 418M > 4.4M. */
+  @media (max-width: 1024px) {
+    html body #comp-mqhqa6zr #comp-mqhqa7026 { display: contents !important; }
+    html body #comp-mqhqa6zr #comp-mqhqa711 { order: 1 !important; }
+    html body #comp-mqhqa6zr #comp-mqhqa70f5 { order: 2 !important; }
+    html body #comp-mqhqa6zr #comp-mqhqa70m2 { order: 3 !important; }
+    html body #comp-mqhqa6zr #comp-mqjlruby { order: 4 !important; }
+    html body #comp-mqhqa6zr #comp-mqhqa7081 { order: 5 !important; }
+  }
   @media (max-width: 767px) { #comp-mqhqa6yx h2 { font-size: clamp(18px, 5.6vw, 30px) !important; } }
   /* The Spotify milestone sits left of its photo; keep its longer title clear of it. */
   @media (min-width: 1001px) { #comp-mqjlruby, #comp-mqjlruc3, #comp-mqjlruc5 { max-width: min(360px, 25vw) !important; } }
@@ -1255,7 +1269,7 @@
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa6yz" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6yz wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">A journey through sound, story and culture.
+                                  <p class="font_7 wixui-rich-text__text">A composer, singer and storyteller inspired by India’s spiritual and musical traditions.
                                   </p>
                                 </div><!--/$-->
                               </div>
@@ -1266,9 +1280,9 @@
                                 class="comp-mqhqa6z05-container"><!--$-->
                                 <div id="comp-mqhqa6z3" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6z3 wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_8 wixui-rich-text__text">Sadhu Tiwari is an Indian composer, singer-songwriter and music director whose work brings together the richness of Indian musical traditions and the language of contemporary sound. With over 15 years in the music industry, his creative journey spans Indian cinema, independent music, folk-inspired compositions and devotional music.</p>
+                                  <p class="font_8 wixui-rich-text__text">Sadhu Tiwari is an Indian composer, singer-songwriter and music director whose music draws inspiration from Sanatan scriptures, Indian folk traditions and the sounds of everyday life. A professor before becoming a full-time musician, he brings together years of musical experience and a deep love for India’s cultural heritage.</p>
 
-                                  <p class="font_8 wixui-rich-text__text">Moving between genres and musical landscapes, Sadhu creates music shaped by melody, emotion and storytelling. His work reflects a deep connection with India’s cultural roots while embracing an evolving, contemporary musical vocabulary.</p>
+                                  <p class="font_8 wixui-rich-text__text">With work spanning films, independent music and devotional compositions for over 15 years, Sadhu has created a sound that respects tradition while embracing modern music. His song Parvati from Hanuman Ansh brought his music to a much wider audience.</p>
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa6z85" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6z85 wixui-rich-text"
                                   data-testid="richTextElement">
@@ -1277,13 +1291,13 @@
                                         style="font-family:wfont_68aed7_1615e2f9d1214a96a88382b24d67727b,wf_1615e2f9d1214a96a88382b24,orig_alan_sans_medium;"
                                         class="wixui-rich-text__text"><span style="font-weight:400;"
                                           class="wixui-rich-text__text"><span style="font-size:23.9801px;"
-                                            class="wixui-rich-text__text">VISION</span></span></span></span></p>
+                                            class="wixui-rich-text__text">HIS VISION</span></span></span></span></p>
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa6za" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6za wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_8 wixui-rich-text__text">For Sadhu Tiwari, music is an expression that moves beyond genres. His work spans cinematic compositions, independent releases and music inspired by India’s devotional and folk traditions.</p>
+                                  <p class="font_8 wixui-rich-text__text">For Sadhu, music is a way of expressing faith, culture and emotion. His vision is to bring India’s rich musical and spiritual traditions to today’s listeners through original compositions and modern sounds.</p>
 
-                                  <p class="font_8 wixui-rich-text__text">As a composer, he brings together musical ideas and influences to create distinctive soundscapes. As a singer-songwriter, he gives those compositions an individual voice, carrying emotion and storytelling into every performance.</p>
+                                  <p class="font_8 wixui-rich-text__text">He believes good music has no age or boundaries. Whether through a film song, an independent release or a live performance, he wants to create music that people of all generations can enjoy, connect with and remember.</p>
                                 </div><!--/$-->
                               </div>
                             </div><!--/$--><!--$-->
@@ -1465,7 +1479,7 @@
                                       data-image-info="{&quot;containerId&quot;:&quot;comp-mqhqa7052&quot;,&quot;alignType&quot;:&quot;center&quot;,&quot;parallaxSpeed&quot;:1.5,&quot;sourceSets&quot;:[],&quot;imageData&quot;:{&quot;uri&quot;:&quot;19f989_27d0f216ef094794a349563fa3d93cb1~mv2.jpg&quot;,&quot;width&quot;:200,&quot;height&quot;:200,&quot;alt&quot;:&quot;size_m_1748031277_edited.jpg&quot;,&quot;name&quot;:&quot;size_m_1748031277_edited.jpg&quot;,&quot;crop&quot;:{&quot;x&quot;:0,&quot;y&quot;:66,&quot;width&quot;:200,&quot;height&quot;:121,&quot;svgId&quot;:&quot;&quot;,&quot;flip&quot;:&quot;none&quot;},&quot;displayMode&quot;:&quot;fill&quot;,&quot;focalPoint&quot;:{&quot;x&quot;:50,&quot;y&quot;:50},&quot;scrollEffect&quot;:&quot;none&quot;},&quot;hasAnimation&quot;:false,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;allowFullGIFTransformation&quot;:false}"
                                       data-has-ssr-src="true" data-motion-part="BG_IMG comp-mqhqa7052" class="qR3Oj6">
                                       <picture><img loading="lazy"
-                                          src="https://i.ytimg.com/vi/xpUh21LdPuI/maxresdefault.jpg"
+                                          src="https://i.ytimg.com/vi/Q4SQb0iSVas/maxresdefault.jpg"
                                           alt="Sadhu Tiwari"
                                           style="object-fit:cover;object-position:50% 50%" /></picture>
                                     </wow-image></div>
@@ -1479,7 +1493,7 @@
                                       data-image-info="{&quot;containerId&quot;:&quot;comp-mqhqa707&quot;,&quot;alignType&quot;:&quot;center&quot;,&quot;parallaxSpeed&quot;:1.5,&quot;sourceSets&quot;:[],&quot;imageData&quot;:{&quot;uri&quot;:&quot;19f989_0e759b1b0b00416daed987ba9845719a~mv2.jpg&quot;,&quot;width&quot;:300,&quot;height&quot;:168,&quot;alt&quot;:&quot;images_edited.jpg&quot;,&quot;name&quot;:&quot;images_edited.jpg&quot;,&quot;displayMode&quot;:&quot;fill&quot;,&quot;scrollEffect&quot;:&quot;none&quot;,&quot;focalPoint&quot;:null},&quot;hasAnimation&quot;:false,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;allowFullGIFTransformation&quot;:false}"
                                       data-has-ssr-src="true" data-motion-part="BG_IMG comp-mqhqa707" class="qR3Oj6">
                                       <picture><img loading="lazy"
-                                          src="https://i.ytimg.com/vi/fOQ_4x9Gmok/maxresdefault.jpg"
+                                          src="https://i.ytimg.com/vi/Mri6_BCaUpk/maxresdefault.jpg"
                                           alt="Sadhu Tiwari" style="object-fit:cover;object-position:50% 50%" />
                                       </picture>
                                     </wow-image></div>
@@ -1494,11 +1508,11 @@
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa70c" class="N8MGzv _v6ohL PO9MfV comp-mqhqa70c wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">Best Music Director</p>
+                                  <p class="font_7 wixui-rich-text__text">4.4M+ Monthly Spotify Listeners</p>
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa70d7" class="N8MGzv _v6ohL PO9MfV comp-mqhqa70d7 wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">Jagran Film Festival Awards 2026, recognised for his music direction for Hanuman Ansh.</p>
+                                  <p class="font_7 wixui-rich-text__text">With an estimated 40M+ streams across his Spotify catalogue.</p>
                                 </div><!--/$-->
                               </div><!--/$--><!--$-->
                               <div id="comp-mqhqa70f5" role=""
@@ -1510,11 +1524,11 @@
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa70j" class="N8MGzv _v6ohL PO9MfV comp-mqhqa70j wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">364M+ YouTube Music Plays</p>
+                                  <p class="font_7 wixui-rich-text__text">Best Music Director</p>
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa70k7" class="N8MGzv _v6ohL PO9MfV comp-mqhqa70k7 wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">On “Jab Zid Par Aa Gayi Parvati”, which peaked at #1 in India and #2 globally on YouTube Music.</p>
+                                  <p class="font_7 wixui-rich-text__text">Jagran Film Festival Awards 2026, recognised for his music direction for Hanuman Ansh.</p>
                                 </div><!--/$-->
                               </div><!--/$--><!--$-->
                               <div id="comp-mqhqa70m2" role=""
@@ -1526,11 +1540,11 @@
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa70w" class="N8MGzv _v6ohL PO9MfV comp-mqhqa70w wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">418M+ Plays Across Five Songs</p>
+                                  <p class="font_7 wixui-rich-text__text">364M+ YouTube Music Plays</p>
                                 </div><!--/$--><!--$-->
                                 <div id="comp-mqhqa70x7" class="N8MGzv _v6ohL PO9MfV comp-mqhqa70x7 wixui-rich-text"
                                   data-testid="richTextElement">
-                                  <p class="font_7 wixui-rich-text__text">Across five of his songs on YouTube Music.</p>
+                                  <p class="font_7 wixui-rich-text__text">On “Jab Zid Par Aa Gayi Parvati”, which peaked at #1 in India and #2 globally on YouTube Music.</p>
                                 </div><!--/$-->
                               </div><!--/$--><!--$-->
                               <div id="comp-mqhqa70z5" data-testid="imageX"
@@ -1541,7 +1555,7 @@
                                       data-image-info="{&quot;containerId&quot;:&quot;comp-mqhqa70z5&quot;,&quot;alignType&quot;:&quot;center&quot;,&quot;parallaxSpeed&quot;:1.5,&quot;sourceSets&quot;:[],&quot;imageData&quot;:{&quot;uri&quot;:&quot;19f989_4ca0ff5a37e240bdadf6f2cd3865d8b8~mv2.jpg&quot;,&quot;width&quot;:1024,&quot;height&quot;:576,&quot;alt&quot;:&quot;Filmfare-1024x576_edited.jpg&quot;,&quot;name&quot;:&quot;Filmfare-1024x576_edited.jpg&quot;,&quot;displayMode&quot;:&quot;fill&quot;,&quot;scrollEffect&quot;:&quot;none&quot;,&quot;focalPoint&quot;:null},&quot;hasAnimation&quot;:false,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;allowFullGIFTransformation&quot;:false}"
                                       data-has-ssr-src="true" data-motion-part="BG_IMG comp-mqhqa70z5" class="qR3Oj6">
                                       <picture><img loading="lazy"
-                                          src="https://i.ytimg.com/vi/Q4SQb0iSVas/maxresdefault.jpg"
+                                          src="https://i.ytimg.com/vi/fOQ_4x9Gmok/maxresdefault.jpg"
                                           alt="Sadhu Tiwari"
                                           style="object-fit:cover;object-position:50% 50%" /></picture>
                                     </wow-image></div>
@@ -1570,11 +1584,11 @@
                               </div><!--/$--><!--$-->
                               <div id="comp-mqjlruc3" class="N8MGzv _v6ohL PO9MfV comp-mqjlruc3 wixui-rich-text"
                                 data-testid="richTextElement">
-                                <p class="font_7 wixui-rich-text__text">4.4M+ Monthly Spotify Listeners</p>
+                                <p class="font_7 wixui-rich-text__text">418M+ Plays Across Five Songs</p>
                               </div><!--/$--><!--$-->
                               <div id="comp-mqjlruc5" class="N8MGzv _v6ohL PO9MfV comp-mqjlruc5 wixui-rich-text"
                                 data-testid="richTextElement">
-                                <p class="font_7 wixui-rich-text__text">With an estimated 40M+ streams across his Spotify catalogue.</p>
+                                <p class="font_7 wixui-rich-text__text">Across five of his songs on YouTube Music.</p>
                               </div><!--/$-->
                             </div><!--/$--><!--$-->
                             <div id="comp-mqjlugs0" data-testid="imageX"
@@ -1599,7 +1613,7 @@
                                     data-image-info="{&quot;containerId&quot;:&quot;comp-mqjlrudj&quot;,&quot;alignType&quot;:&quot;center&quot;,&quot;parallaxSpeed&quot;:1.5,&quot;sourceSets&quot;:[],&quot;imageData&quot;:{&quot;uri&quot;:&quot;19f989_825be1f5add94a608ae10ebf26d25200~mv2.jpg&quot;,&quot;width&quot;:2000,&quot;height&quot;:3000,&quot;alt&quot;:&quot;Copy of ed672e39-c1fc-4f02-be93-9e24a2770c0e_edited.jpg&quot;,&quot;name&quot;:&quot;Copy of ed672e39-c1fc-4f02-be93-9e24a2770c0e_edited.jpg&quot;,&quot;crop&quot;:{&quot;x&quot;:0,&quot;y&quot;:455,&quot;width&quot;:2000,&quot;height&quot;:1211,&quot;svgId&quot;:&quot;&quot;,&quot;flip&quot;:&quot;none&quot;},&quot;displayMode&quot;:&quot;fill&quot;,&quot;focalPoint&quot;:{&quot;x&quot;:50,&quot;y&quot;:50},&quot;scrollEffect&quot;:&quot;none&quot;},&quot;hasAnimation&quot;:false,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;allowFullGIFTransformation&quot;:false}"
                                     data-has-ssr-src="true" data-motion-part="BG_IMG comp-mqjlrudj" class="qR3Oj6">
                                     <picture><img loading="lazy"
-                                        src="https://i.ytimg.com/vi/Mri6_BCaUpk/maxresdefault.jpg"
+                                        src="https://i.ytimg.com/vi/xpUh21LdPuI/maxresdefault.jpg"
                                         alt="Sadhu Tiwari"
                                         style="object-fit:cover;object-position:50% 50%" /></picture>
                                   </wow-image></div>
@@ -2500,7 +2514,7 @@
                                     data-image-info="{&quot;containerId&quot;:&quot;comp-mqhqa6y01&quot;,&quot;alignType&quot;:&quot;center&quot;,&quot;parallaxSpeed&quot;:1.5,&quot;sourceSets&quot;:[],&quot;imageData&quot;:{&quot;uri&quot;:&quot;19f989_d2ba45da51df4188bb464593f86e58bc~mv2.jpg&quot;,&quot;width&quot;:3000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Copy of IMG_9384_edited.jpg&quot;,&quot;name&quot;:&quot;Copy of IMG_9384_edited.jpg&quot;,&quot;crop&quot;:{&quot;x&quot;:563,&quot;y&quot;:448,&quot;width&quot;:2437,&quot;height&quot;:1434,&quot;svgId&quot;:&quot;&quot;,&quot;flip&quot;:&quot;none&quot;},&quot;displayMode&quot;:&quot;fill&quot;,&quot;focalPoint&quot;:{&quot;x&quot;:50,&quot;y&quot;:50},&quot;scrollEffect&quot;:&quot;none&quot;},&quot;hasAnimation&quot;:false,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;allowFullGIFTransformation&quot;:false}"
                                     data-has-ssr-src="true" data-motion-part="BG_IMG comp-mqhqa6y01" class="qR3Oj6">
                                     <picture><img loading="eager" fetchpriority="high"
-                                        src="https://i.ytimg.com/vi/Mri6_BCaUpk/maxresdefault.jpg"
+                                        src="/assets/pages/sadhu-tiwari/hero-live.jpg"
                                         alt="Sadhu Tiwari"
                                         style="object-fit:cover;object-position:50% 50%" /></picture>
                                   </wow-image></div>
@@ -2508,7 +2522,7 @@
                             </div><!--/$--><!--$-->
                             <div id="comp-mqhqa6yf" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6yf wixui-rich-text"
                               data-testid="richTextElement">
-                              <p class="font_8 wixui-rich-text__text">Composer, singer-songwriter and music director. An unmistakable voice. A distinctive musical identity.</p>
+                              <p class="font_8 wixui-rich-text__text">A professor-turned-singer, songwriter and film composer, Sadhu Tiwari brings together India’s spiritual and folk traditions with the sound of modern music. Best known for Parvati from Hanuman Ansh, his original compositions and powerful live performances connect with audiences across generations.</p>
                             </div><!--/$--><!--$-->
                             <div class="comp-mqhqa6yj lIkFMb" id="comp-mqhqa6yj" aria-disabled="false"><a
                                 data-testid="linkElement" href="//blank-8-1" target="_blank"
@@ -2525,7 +2539,7 @@
                               <div aria-hidden="true" class="jdJeEr NYfD3h inner-box wixui-box"></div><!--$-->
                               <div id="comp-mqhqa6ym" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6ym wixui-rich-text"
                                 data-testid="richTextElement">
-                                <p class="font_8 wixui-rich-text__text">15+ Years in Music</p>
+                                <p class="font_8 wixui-rich-text__text"></p>
                               </div><!--/$-->
                             </div><!--/$--><!--$-->
                             <div id="comp-mqhqa6y3" class="N8MGzv _v6ohL PO9MfV comp-mqhqa6y3 wixui-rich-text"

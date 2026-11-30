@@ -4,6 +4,14 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/api/admin/enquiries",
+      "destination": "/api/admin/subscribers?kind=bookings"
+    },
+    {
+      "source": "/book/:slug",
+      "destination": "/book/:slug/index.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin/index.html"
     },
@@ -667,6 +675,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/book",
+      "destination": "/book-an-artist",
+      "permanent": false
+    },
     {
       "source": "/",
       "has": [

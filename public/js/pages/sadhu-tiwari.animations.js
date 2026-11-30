@@ -21,12 +21,12 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
 (function () {
   var Y = 'https://i.ytimg.com/vi/';
   var IMAGES = {
-    'img-comp-mqhqa6y01': [Y + 'Mri6_BCaUpk/maxresdefault.jpg', '22% 30%'],
+    'img-comp-mqhqa6y01': ['/assets/pages/sadhu-tiwari/hero-live.jpg', '50% 22%'],
     'comp-mqji4hyt_img': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
-    'img-comp-mqhqa7052': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
-    'img-comp-mqhqa707': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
-    'img-comp-mqhqa70z5': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
-    'img-comp-mqjlrudj': [Y + 'Mri6_BCaUpk/maxresdefault.jpg', '25% 35%'],
+    'img-comp-mqhqa7052': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
+    'img-comp-mqhqa707': [Y + 'Mri6_BCaUpk/maxresdefault.jpg', '25% 35%'],
+    'img-comp-mqhqa70z5': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
+    'img-comp-mqjlrudj': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqjjks9s': [Y + 'Mri6_BCaUpk/maxresdefault.jpg', '20% 35%'],
     'img-comp-mqjimmpk': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
     'img-comp-mqhqa73t2__item1': [Y + 'rjfxLq3OQ0w/maxresdefault.jpg', '50% 50%'],

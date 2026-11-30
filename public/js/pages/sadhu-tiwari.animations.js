@@ -37,7 +37,6 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     'img-comp-mqi6gg5o2__item-j9plerjk': ['https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a2/02/eb/a202eb0e-9f54-ae1f-ff42-52e2221e25bd/840214416545.png/600x600bb.jpg', '50% 50%']
   };
   var VIDEO_BOX = 'comp-mqji4hyt';
-  var EMBED = 'https://www.youtube-nocookie.com/embed/fOQ_4x9Gmok?rel=0&playsinline=1';
 
   function applyImages() {
     Object.keys(IMAGES).forEach(function (id) {
@@ -59,22 +58,23 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     });
   }
 
+  // The template's video slot (next to "Who Is Sadhu Tiwari?") shows a photo instead.
+  var VIDEO_PHOTO = '/assets/pages/sadhu-tiwari/stage-live.webp';
   function applyVideo() {
     var box = document.getElementById(VIDEO_BOX);
-    if (!box || box.querySelector('iframe[data-tsc-sadhu]')) return;
-    var frame = document.createElement('iframe');
-    frame.setAttribute('data-tsc-sadhu', '1');
-    frame.src = EMBED;
-    frame.title = 'Sadhu Tiwari receives Best Music Director at the Jagran Film Festival Awards 2026';
-    frame.loading = 'lazy';
-    frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#000;border-radius:inherit;';
+    if (!box || box.querySelector('img[data-tsc-sadhu]')) return;
+    var img = document.createElement('img');
+    img.setAttribute('data-tsc-sadhu', '1');
+    img.src = VIDEO_PHOTO;
+    img.alt = 'Sadhu Tiwari singing on stage';
+    img.loading = 'lazy';
+    img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 30%;z-index:5;border-radius:inherit;display:block;';
     box.style.position = 'relative';
-    box.appendChild(frame);
+    box.appendChild(img);
     var video = box.querySelector('video');
     if (video) { try { video.pause(); } catch (e) {} video.removeAttribute('autoplay'); video.removeAttribute('src'); }
-    box.querySelectorAll('[aria-label*="Play video"]').forEach(function (n) { n.setAttribute('aria-label', 'Sadhu Tiwari award video'); });
+    // The player's controls sit under the photo; keep them out of the tab order too.
+    box.querySelectorAll('button, a, [tabindex]').forEach(function (n) { n.setAttribute('tabindex', '-1'); n.setAttribute('aria-hidden', 'true'); });
   }
 
   // The Apple Music button reuses YUGM's Facebook slot; show a music icon instead.

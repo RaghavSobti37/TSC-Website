@@ -18,7 +18,7 @@ const apiRoutes = new Map([
   ['/api/admin/logout', '../api/admin/logout.js'],
   ['/api/admin/session', '../api/admin/session.js'],
   ['/api/admin/subscribers', '../api/admin/subscribers.js'],
-  ['/api/admin/enquiries', '../api/admin/enquiries.js'],
+  ['/api/admin/enquiries', '../api/admin/subscribers.js'],
 ]);
 
 function loadLocalEnv() {

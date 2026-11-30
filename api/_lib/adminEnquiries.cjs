@@ -1,5 +1,5 @@
-const auth = require('../_lib/adminAuth.cjs');
-const db = require('../_lib/bookingsDb.cjs');
+const auth = require('./adminAuth.cjs');
+const db = require('./bookingsDb.cjs');
 
 function csvCell(value) {
   let s = value == null ? '' : String(value);
@@ -7,7 +7,9 @@ function csvCell(value) {
   return '"' + s.replace(/"/g, '""') + '"';
 }
 
-// Booking requests for the /admin "Booking requests" tab (read-only).
+// Booking requests for the /admin "Booking requests" tab (read-only). Served through
+// api/admin/subscribers.js (/api/admin/enquiries is rewritten there) to stay within
+// Vercel's 12-function Hobby limit.
 module.exports = async function adminEnquiries(req, res) {
   if (!auth.isAuthenticated(req)) return auth.json(res, 401, { error: 'Not signed in' });
   if (!db.isConfigured()) return auth.json(res, 503, { error: 'Booking database is not configured' });

@@ -5142,7 +5142,7 @@
     var img = card.querySelector('#comp-sdhtw8rsv img');
     if (img) {
       img.removeAttribute('srcset');
-      img.setAttribute('src', 'https://i.ytimg.com/vi/Mri6_BCaUpk/maxresdefault.jpg');
+      img.setAttribute('src', 'https://i.ytimg.com/vi/xpUh21LdPuI/maxresdefault.jpg');
       img.setAttribute('alt', 'Sadhu Tiwari performing live');
       img.style.objectPosition = '22% 40%';
       var wow = img.closest('wow-image');

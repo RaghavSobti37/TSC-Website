@@ -2111,13 +2111,13 @@
         title: 'Sadhu Tiwari',
         description: 'Bringing India’s devotional heritage and regional folk soul into contemporary cinema and live performance.',
         badge: 'Best Music Director - Jagran Film Festival Awards 2026',
-        artistQuery: '/book-an-artist?artist=Sadhu%20Tiwari'
+        artistQuery: '/book/sadhu-tiwari'
       },
       '/yugm': {
         title: 'YUGM',
         description: 'A bridge between tradition and transformation.',
         badge: 'Netflix Spotlight - Mismatched Season 2 & 3',
-        artistQuery: '/query?artist=YUGM'
+        artistQuery: '/book/yugm'
       }
     }[path];
     if (!artistConfig) return;

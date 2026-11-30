@@ -13,6 +13,8 @@ const today = new Date().toISOString().slice(0, 10);
 
 const EXTRA_ROUTES = [
   { route: '/affiliate', priority: 0.5, changefreq: 'monthly', type: 'form' },
+  // Per-artist booking pages (scripts/generate-booking-pages.cjs).
+  ...require('../api/_lib/bookingArtists.cjs').map((a) => ({ route: `/book/${a.slug}`, priority: 0.8, changefreq: 'monthly', type: 'booking' })),
 ];
 
 // Priority tiers: (home) > (primary) > (courses) > (impact/work/films/artists) > (resources/blog) > (forms)

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Newsletter Admin | TSC</title>
+  <title>Admin | TSC</title>
   <link rel="icon" href="/assets/brand/tsc-favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="/admin/admin.css?v=3">
-  <script src="/admin/admin.js?v=1" defer></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=4">
+  <script src="/admin/admin.js?v=2" defer></script>
 </head>
 <body>
   <header class="bar">
@@ -19,8 +19,8 @@
 
   <main id="main">
     <section class="login" id="login-view" hidden aria-labelledby="login-title">
-      <h1 id="login-title">Newsletter admin</h1>
-      <p class="muted">Sign in to see and export subscribers.</p>
+      <h1 id="login-title">TSC admin</h1>
+      <p class="muted">Sign in to see newsletter subscribers and booking requests.</p>
       <form id="login-form" class="login__form" novalidate>
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
@@ -32,6 +32,41 @@
     <section id="setup-view" class="login" hidden>
       <h1>Admin access is not set up</h1>
       <p class="muted">Add <code>ADMIN_PASSWORD_HASH</code> and <code>ADMIN_SESSION_SECRET</code> to the site's environment variables, then reload.</p>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="Admin sections" hidden>
+      <button type="button" class="tab" id="tab-newsletter" aria-controls="app-view" aria-pressed="true">Newsletter</button>
+      <button type="button" class="tab" id="tab-bookings" aria-controls="bookings-view" aria-pressed="false">Booking requests</button>
+    </nav>
+
+    <section id="bookings-view" hidden aria-labelledby="bookings-title">
+      <div class="head">
+        <h1 id="bookings-title">Booking requests</h1>
+        <a class="btn btn--primary" id="b-export" href="/api/admin/enquiries?format=csv">Export CSV</a>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>Total requests</dt><dd id="b-total">–</dd></div>
+        <div class="stat"><dt>Last 30 days</dt><dd id="b-30">–</dd></div>
+      </dl>
+      <ul class="chips" id="b-artists" aria-label="Requests per artist"></ul>
+
+      <form class="filters" id="b-filters" role="search">
+        <label class="sr-only" for="b-q">Search</label>
+        <input id="b-q" type="search" placeholder="Search name, email, city or event" autocomplete="off">
+        <label class="sr-only" for="b-artist">Artist</label>
+        <select id="b-artist"><option value="all">All artists</option></select>
+      </form>
+
+      <p class="error" id="b-error" role="alert" hidden></p>
+      <ol class="cards" id="b-rows"></ol>
+      <p class="muted empty" id="b-empty" hidden>No booking requests match.</p>
+
+      <nav class="pager" aria-label="Booking pages">
+        <button class="btn btn--ghost" id="b-prev" type="button">Previous</button>
+        <span id="b-page-info" class="muted"></span>
+        <button class="btn btn--ghost" id="b-next" type="button">Next</button>
+      </nav>
     </section>
 
     <section id="app-view" hidden aria-labelledby="app-title">

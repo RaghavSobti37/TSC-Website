@@ -9,29 +9,14 @@
  *   NEWSLETTER_TENANT_ID    tenant id stamped on new rows (default: the one most
  *                           existing rows use)
  */
-const { MongoClient, ObjectId } = require('mongodb');
+const { ObjectId } = require('mongodb');
+const { isConfigured, getClient } = require('./mongo.cjs');
 
 const COLLECTION = 'newslettersubscribers';
-let clientPromise = null;
 let tenantIdPromise = null;
 
-function isConfigured() {
-  return Boolean((process.env.NEWSLETTER_MONGODB_URI || '').trim());
-}
-
 async function collection() {
-  if (!clientPromise) {
-    const client = new MongoClient(process.env.NEWSLETTER_MONGODB_URI.trim(), {
-      maxPoolSize: 5,
-      serverSelectionTimeoutMS: 8000,
-      appName: 'tsc-website',
-    });
-    clientPromise = client.connect().catch((err) => {
-      clientPromise = null;
-      throw err;
-    });
-  }
-  const client = await clientPromise;
+  const client = await getClient();
   return client.db((process.env.NEWSLETTER_DB_NAME || 'taskmaster_production').trim()).collection(COLLECTION);
 }
 

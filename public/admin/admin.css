@@ -79,3 +79,21 @@ td.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Section tabs */
+.tabs { display: flex; gap: 8px; margin: 0 0 24px; border-bottom: 1px solid var(--line); }
+.tab { min-height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: 600 15px/1 var(--font); color: var(--muted); cursor: pointer; }
+.tab[aria-pressed="true"] { color: var(--teal); border-bottom-color: var(--terracotta); }
+
+/* Booking requests */
+.chips { list-style: none; padding: 0; margin: -8px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.card__top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.card__artist { color: var(--teal); }
+.card__who { margin: 6px 0 10px; font-weight: 600; }
+.card__facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; margin: 0; }
+.card__facts dt { color: var(--muted); font-size: 13px; }
+.card__facts dd { margin: 0; word-break: break-word; }
+.card__flags { margin: 12px 0 0; font-size: 13px; }

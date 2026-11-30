@@ -1131,6 +1131,8 @@
       return pagesMatch[1] === 'home' || pagesMatch[1] === 'index' ? '/' : '/' + pagesMatch[1];
     }
     var parts = path.split('/').filter(Boolean);
+    // Artist booking pages (/book/<artist>) are their own pages, not aliases of /<artist>.
+    if (parts[0] === 'book') return path;
     if (parts.length >= 2) {
       // Nested aliases (/work/mba, /academy/learn-with-tsc) → leaf slug
       return '/' + parts[parts.length - 1];
@@ -1404,7 +1406,9 @@
       'artist-release-playbook': 'blog-3',
       'mohit-shankar': 'harshad-duhita',
       'sadhu-tiwari': 'yugm',
-      'impact-report': 'mba-impact'
+      'impact-report': 'mba-impact',
+      // /book/<artist> pages are copies of Book an Artist.
+      book: 'book-an-artist'
     };
     return dataPageAlias[base] || base;
   }
@@ -2361,9 +2365,96 @@
     return whenStr || whereVal || '';
   }
 
+  /* Book an Artist form (/book-an-artist and /book/<artist>): "Type of Event" label and an
+     extra "Ticketed or non-ticketed?" question, cloned from the form's own radio field so it
+     looks identical. Re-added if Wix re-renders the form. */
+  var EVENT_TYPE_OPTIONS = ['Concerts and music festivals', 'Devotional and bhajan nights', 'Corporate and private events', 'Weddings and celebrations', 'College fests', 'Brand collaborations', 'Social media content', 'Music production / feature', 'Other'];
+  var TICKETING_OPTIONS = ['Ticketed', 'Non-ticketed', 'Not sure yet'];
+
+  function syncRadioGroup(scope, input) {
+    scope.querySelectorAll('input[type="radio"][name="' + input.name + '"]').forEach(function (r) {
+      r.checked = r === input;
+      var w = r.closest('.siroRCe') || r.closest('[data-hook="core-radio-button"]');
+      if (w) {
+        w.setAttribute('data-checked', r.checked ? 'true' : 'false');
+        w.setAttribute('aria-checked', r.checked ? 'true' : 'false');
+        w.querySelectorAll('[data-checked]').forEach(function (inner) { inner.setAttribute('data-checked', r.checked ? 'true' : 'false'); });
+      }
+    });
+  }
+
+  function enhanceBookArtistForm(wixForm) {
+    if (!wixForm) return;
+    var engagementField = wixForm.querySelector('[data-hook="form-field-type_of_engagement"]');
+    var engagementRow = engagementField && engagementField.closest('.GLWhGq');
+    var engagementLabel = engagementRow && engagementRow.querySelector('.shszO9W');
+    if (engagementLabel && engagementLabel.textContent.trim() !== 'Type of Event') engagementLabel.textContent = 'Type of Event';
+    if (wixForm.querySelector('[data-hook="form-field-tsc_ticketing"]')) return;
+    var artistField = wixForm.querySelector('[data-hook="form-field-select_artist_talent"]');
+    var sourceWrap = artistField && artistField.closest('.GLWhGq') && artistField.closest('.GLWhGq').parentElement;
+    var anchorWrap = engagementRow && engagementRow.parentElement;
+    if (!sourceWrap || !anchorWrap || !anchorWrap.parentNode) return;
+    var wrap = sourceWrap.cloneNode(true);
+    wrap.setAttribute('data-tsc-ticketing', 'true');
+    wrap.classList.remove('tsc-artist-preset');
+    wrap.style.display = '';
+    wrap.querySelectorAll('[id]').forEach(function (node) { node.id = node.id + '-tsc-ticketing'; });
+    wrap.querySelectorAll('[aria-labelledby]').forEach(function (node) { node.setAttribute('aria-labelledby', node.getAttribute('aria-labelledby') + '-tsc-ticketing'); });
+    var label = wrap.querySelector('.shszO9W');
+    if (label) label.textContent = 'Ticketed or non-ticketed event?';
+    var field = wrap.querySelector('[data-hook="form-field-select_artist_talent"]');
+    if (field) field.setAttribute('data-hook', 'form-field-tsc_ticketing');
+    var options = wrap.querySelectorAll('.siroRCe');
+    options.forEach(function (opt, i) {
+      if (i >= TICKETING_OPTIONS.length) { opt.remove(); return; }
+      var value = TICKETING_OPTIONS[i];
+      var input = opt.querySelector('input[type="radio"]');
+      if (input) {
+        input.name = 'tsc_ticketing';
+        input.value = value;
+        input.checked = false;
+        input.setAttribute('aria-label', value);
+      }
+      var text = opt.querySelector('[data-hook="label-wrapper"]');
+      if (text) text.textContent = value;
+      opt.setAttribute('data-checked', 'false');
+      opt.querySelectorAll('[data-checked]').forEach(function (inner) { inner.setAttribute('data-checked', 'false'); });
+    });
+    // Cancelling a click on a radio makes the browser undo the selection afterwards, so the
+    // click goes through and the group's visual state is synced right after it.
+    wrap.addEventListener('click', function (event) {
+      var opt = event.target.closest && event.target.closest('.siroRCe');
+      var input = opt && opt.querySelector('input[type="radio"]');
+      if (!input) return;
+      event.stopPropagation();
+      input.checked = true;
+      window.setTimeout(function () { syncRadioGroup(wrap, input); }, 0);
+    }, true);
+    wrap.addEventListener('change', function (event) {
+      if (event.target && event.target.type === 'radio') syncRadioGroup(wrap, event.target);
+    });
+    anchorWrap.parentNode.insertBefore(wrap, anchorWrap.nextSibling);
+  }
+
+  function readTicketing(wixForm) {
+    var picked = wixForm.querySelector('[data-hook="form-field-tsc_ticketing"] input[type="radio"]:checked');
+    return picked ? picked.value : '';
+  }
+
   function bindNativeForm(wixForm, def, name, shared) {
     if (!wixForm || wixForm.dataset.tscNativeBound) return;
     wixForm.dataset.tscNativeBound = 'true';
+    if (name === 'bookArtist') {
+      enhanceBookArtistForm(wixForm);
+      if (window.MutationObserver) {
+        var bookQueued = false;
+        new MutationObserver(function () {
+          if (bookQueued) return;
+          bookQueued = true;
+          window.requestAnimationFrame(function () { bookQueued = false; enhanceBookArtistForm(wixForm); });
+        }).observe(wixForm, { childList: true, subtree: true });
+      }
+    }
 
     // Ensure form and all ancestor containers stay visible
     wixForm.hidden = false;
@@ -2493,8 +2584,8 @@
       var fieldLabel = dd.closest('.GLWhGq') ? dd.closest('.GLWhGq').querySelector('.shszO9W') : null;
       var labelText = (fieldLabel ? fieldLabel.textContent.trim() : '').toLowerCase();
       var optionsList = ['Select'];
-      if (/engagement/i.test(labelText)) {
-        optionsList = ['Live Performance', 'Brand Collaboration', 'Social Media Content', 'Music Production / Feature', 'Other'];
+      if (/engagement|type of event/i.test(labelText)) {
+        optionsList = EVENT_TYPE_OPTIONS;
       } else if (/talent|artist/i.test(labelText)) {
         optionsList = ['YUGM', 'Sadhu Tiwari', 'Open to Recommendations'];
       } else if (/logistics/i.test(labelText)) {
@@ -2802,6 +2893,11 @@
         var scaleVal = scaleInput ? scaleInput.value.trim() : '';
         var logisticsVal = readCheckboxGroupSelection(logisticsGroup);
         var visionVal = visionInput ? visionInput.value.trim() : '';
+        var ticketingVal = readTicketing(wixForm);
+        // On /book/<artist> pages the artist is fixed (its field is hidden).
+        if (!artistVal && document.documentElement.getAttribute('data-tsc-booking-artist')) {
+          artistVal = document.documentElement.getAttribute('data-tsc-booking-artist');
+        }
 
         if (!nameVal) {
           isValid = false;
@@ -2835,6 +2931,10 @@
           logistics: logisticsVal,
           additionalVision: visionVal,
           vision: visionVal,
+          eventType: engagementVal,
+          ticketing: ticketingVal,
+          artistSlug: document.documentElement.getAttribute('data-tsc-booking-slug') || '',
+          sourcePage: location.pathname,
           source: 'tsc-website'
         };
       } else if (name === 'artistPath') {
@@ -3382,7 +3482,7 @@
     if (path === '/' || path === '/home') return 'home';
     if (path === '/about') return 'about';
     if (WORK_PATHS[path] || IMPACT_PATHS[path]) return 'work';
-    if (ARTISTS_PATHS[path] || path === '/harshad-duhita' || path === '/mohit-shankar' || path === '/sadhu-tiwari' || path === '/yugm') return 'artists';
+    if (ARTISTS_PATHS[path] || path.indexOf('/book/') === 0 || path === '/harshad-duhita' || path === '/mohit-shankar' || path === '/sadhu-tiwari' || path === '/yugm') return 'artists';
     if (FILMS_PATHS[path]) return 'films';
     if (RESOURCES_PATHS[path]) return 'resources';
     if (isAcademyPath(path)) return 'academy';
@@ -5142,9 +5242,9 @@
     var img = card.querySelector('#comp-sdhtw8rsv img');
     if (img) {
       img.removeAttribute('srcset');
-      img.setAttribute('src', 'https://i.ytimg.com/vi/xpUh21LdPuI/maxresdefault.jpg');
-      img.setAttribute('alt', 'Sadhu Tiwari performing live');
-      img.style.objectPosition = '22% 40%';
+      img.setAttribute('src', '/assets/pages/sadhu-tiwari/cutout.webp');
+      img.setAttribute('alt', 'Sadhu Tiwari singing');
+      img.style.objectPosition = '50% 45%';
       var wow = img.closest('wow-image');
       if (wow) {
         var imageShell = document.createElement('div');
@@ -5417,9 +5517,9 @@
       '/masterclass-review02': true,
       '/classicalreview': true
     };
-    if (formPages[path]) {
+    if (formPages[path] || path.indexOf('/book/') === 0) {
       ensureStylesheet('/css/forms.css?v=form-picker-hitarea-3');
-      ensureScript('/js/forms.js?v=form-picker-hitarea-3');
+      ensureScript('/js/forms.js?v=booking-v2-1');
       watchWixChoiceState();
     }
     mountSharedChrome();

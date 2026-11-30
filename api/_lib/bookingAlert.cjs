@@ -30,6 +30,7 @@ function render(b) {
     ['Email', b.email],
     ['Phone', b.phone],
     ['Event type', b.eventType],
+    ['Ticketed or non-ticketed', b.ticketing],
     ['Event date', b.eventDate],
     ['City and venue', b.city],
     ['Expected audience', b.audience],

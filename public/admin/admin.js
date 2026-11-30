@@ -55,7 +55,7 @@
       li.appendChild(top);
       li.appendChild(el('p', 'card__who', [b.name, b.organization].filter(Boolean).join(' · ')));
       var dl = el('dl', 'card__facts');
-      [['Email', b.email], ['Phone', b.phone], ['Event', b.eventType], ['Date', b.eventDate], ['Where', b.city], ['Audience', b.audience], ['Budget', b.budget], ['Message', b.message], ['Page', b.sourcePage]]
+      [['Email', b.email], ['Phone', b.phone], ['Event', b.eventType], ['Ticketing', b.ticketing], ['Date', b.eventDate], ['Where', b.city], ['Audience', b.audience], ['Budget', b.budget], ['Message', b.message], ['Page', b.sourcePage]]
         .forEach(function (pair) {
           if (!pair[1]) return;
           var row = el('div');

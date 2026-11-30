@@ -28,8 +28,8 @@
       // Card is added at runtime (tsc-components.js), so it may not exist yet when this mounts.
       fallbackName: 'Sadhu Tiwari',
       fallbackBio: 'Singer, composer, lyricist and music director bringing India’s devotional heritage and regional folk soul into contemporary cinema and live performance.',
-      fallbackSrc: 'https://i.ytimg.com/vi/xpUh21LdPuI/maxresdefault.jpg',
-      fallbackAlt: 'Sadhu Tiwari performing live'
+      fallbackSrc: '/assets/pages/sadhu-tiwari/cutout.webp',
+      fallbackAlt: 'Sadhu Tiwari singing'
     }
   ];
 

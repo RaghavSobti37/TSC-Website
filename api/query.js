@@ -53,9 +53,10 @@ module.exports = async function query(req, res) {
     const city = trim(body.city).slice(0, 200);
     const audience = trim(body.audience || body.scale || body.scaleReach).slice(0, 120);
     const budget = trim(body.budget).slice(0, 120);
+    const ticketing = trim(body.ticketing).slice(0, 40);
     const message = trim(body.message || body.additionalVision || body.vision).slice(0, 4000);
     const whenWhere = trim(body.locationTime || body.whenWhere) || joinParts(eventDate, city);
-    const vision = joinParts(message, budget && `Budget: ${budget}`);
+    const vision = joinParts(message, ticketing && `Ticketing: ${ticketing}`, budget && `Budget: ${budget}`);
 
     const booking = {
       artist: artist.name || 'Not specified',
@@ -65,6 +66,7 @@ module.exports = async function query(req, res) {
       phone,
       organization,
       eventType,
+      ticketing,
       eventDate,
       city: city || whenWhere,
       audience,

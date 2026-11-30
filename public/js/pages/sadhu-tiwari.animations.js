@@ -21,7 +21,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
 (function () {
   var Y = 'https://i.ytimg.com/vi/';
   var IMAGES = {
-    'img-comp-mqhqa6y01': ['/assets/pages/sadhu-tiwari/hero-live.jpg', '50% 22%'],
+    'img-comp-mqhqa6y01': ['/assets/pages/sadhu-tiwari/hero-portrait.webp', '50% 28%'],
     'comp-mqji4hyt_img': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
     'img-comp-mqhqa7052': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
     'img-comp-mqhqa707': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
@@ -31,7 +31,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     'img-comp-mqjimmpk': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
     'img-comp-mqhqa73t2__item1': [Y + 'rjfxLq3OQ0w/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqhqa73t2__item-j9ples3e': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
-    'img-comp-mqhqa73t2__item-j9plerjk': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
+    'img-comp-mqhqa73t2__item-j9plerjk': ['/assets/pages/sadhu-tiwari/stage-live.webp', '50% 30%'],
     'img-comp-mqi6gg5o2__item1': [Y + 'irbvn45c7wU/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqi6gg5o2__item-j9ples3e': [Y + 'hzZemQVdTJw/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqi6gg5o2__item-j9plerjk': ['https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a2/02/eb/a202eb0e-9f54-ae1f-ff42-52e2221e25bd/840214416545.png/600x600bb.jpg', '50% 50%']

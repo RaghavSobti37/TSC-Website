@@ -90,7 +90,7 @@
     bookArtist: {
       title: 'Book an Artist',
       mount: '#comp-mrxmc0z9',
-      routes: ['/book-an-artist', '/pages/book-an-artist.html', '/query', '/forms/book-an-artist'],
+      routes: ['/book-an-artist', '/pages/book-an-artist.html', '/query', '/forms/book-an-artist', '/book/'],
       fields: [
         { label: 'Full Name', type: 'text', required: true },
         { label: 'Organization', type: 'text', required: true },
@@ -190,7 +190,8 @@
     } catch (e) {
       return;
     }
-    var artist = normalizeArtistNameParam(params.get('artist') || params.get('talent'));
+    // /book/<artist> pages carry their artist on <html data-tsc-booking-artist>.
+    var artist = normalizeArtistNameParam(params.get('artist') || params.get('talent') || document.documentElement.getAttribute('data-tsc-booking-artist'));
     if (!artist) return;
 
     // Check native radio option first

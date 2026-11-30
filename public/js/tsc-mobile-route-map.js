@@ -66,6 +66,8 @@
       if (path === '/home') path = '/';
     }
     var parts = path.split('/').filter(Boolean);
+    // /book/<artist> pages are copies of Book an Artist.
+    if (parts[0] === 'book') return '/book-an-artist';
     if (parts.length >= 2) path = '/' + parts[parts.length - 1];
     return path;
   }

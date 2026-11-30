@@ -86,6 +86,15 @@ function normalizeIndiaPhone(value) {
   return digits;
 }
 
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || ''));
+}
+
+function isValidPhone(value) {
+  const length = String(value || '').replace(/\D/g, '').length;
+  return length >= 7 && length <= 15;
+}
+
 function trim(value) {
   return String(value ?? '').trim();
 }
@@ -97,6 +106,8 @@ module.exports = {
   readJsonBody,
   sendJson,
   normalizeIndiaPhone,
+  isValidEmail,
+  isValidPhone,
   trim,
   PRODUCTION_TASKMASTER_HOST,
 };

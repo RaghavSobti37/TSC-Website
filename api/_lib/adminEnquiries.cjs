@@ -20,10 +20,10 @@ module.exports = async function adminEnquiries(req, res) {
     const artist = url.searchParams.get('artist') || 'all';
     if (url.searchParams.get('format') === 'csv') {
       const rows = await db.exportAll({ q, artist });
-      const header = ['received_at', 'artist', 'name', 'organisation', 'email', 'phone', 'event_type', 'event_date', 'city_venue', 'audience', 'budget', 'message', 'page', 'taskmaster', 'email_alert'];
+      const header = ['received_at', 'artist', 'name', 'organisation', 'email', 'phone', 'event_type', 'ticketing', 'event_date', 'city_venue', 'audience', 'budget', 'message', 'page', 'taskmaster', 'email_alert'];
       const lines = [header.join(',')].concat(rows.map((r) => [
         r.createdAt ? new Date(r.createdAt).toISOString() : '', r.artist, r.name, r.organization, r.email, r.phone,
-        r.eventType, r.eventDate, r.city, r.audience, r.budget, r.message, r.sourcePage,
+        r.eventType, r.ticketing, r.eventDate, r.city, r.audience, r.budget, r.message, r.sourcePage,
         r.taskmasterOk == null ? '' : (r.taskmasterOk ? 'ok' : 'failed'),
         r.emailAlertOk == null ? '' : (r.emailAlertOk ? 'sent' : 'not sent'),
       ].map(csvCell).join(',')));

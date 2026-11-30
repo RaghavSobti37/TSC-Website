@@ -48,6 +48,7 @@ function present(d) {
     phone: d.phone || '',
     organization: d.organization || '',
     eventType: d.eventType || '',
+    ticketing: d.ticketing || '',
     eventDate: d.eventDate || '',
     city: d.city || '',
     audience: d.audience || '',

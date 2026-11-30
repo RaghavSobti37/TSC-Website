@@ -126,6 +126,8 @@ const BLOG_OG_IMAGES = {
   '/from-bhajan-to-clubbing': `${origin}/assets/blogs/indian-culture-mainstream.jpeg`,
   '/how-i-curate-music-with-independent-artists': `${origin}/assets/blogs/curate-music-independent-artists.jpeg`,
   '/you-released-a-song-now-what': `${origin}/assets/blogs/song-release-now-what.jpeg`,
+  // Artist pages with their own share image.
+  '/sadhu-tiwari': `${origin}/assets/pages/sadhu-tiwari/share.jpg`,
 };
 
 const JSONLD_MARKER = 'tsc-seo-jsonld';

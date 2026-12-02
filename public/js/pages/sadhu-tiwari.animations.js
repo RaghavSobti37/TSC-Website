@@ -25,7 +25,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     'comp-mqji4hyt_img': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
     'img-comp-mqhqa7052': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
     'img-comp-mqhqa707': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
-    'img-comp-mqhqa70z5': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
+    'img-comp-mqhqa70z5': ['/assets/pages/sadhu-tiwari/share.jpg', '50% 40%'],
     'img-comp-mqjlrudj': [Y + 'hzZemQVdTJw/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqjjks9s': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqjimmpk': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
@@ -100,11 +100,36 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     });
   }
 
+  // The Artist cards (desktop): centre the whole photo in the space above the title panel.
+  var CARD_FIT = [['img-comp-mqjimmpk', 'comp-mqjigv265'], ['img-comp-mqjjks9s', 'comp-mqjigv3q']];
+  function fitCards() {
+    var desktop = window.matchMedia('(min-width: 1025px)').matches;
+    CARD_FIT.forEach(function (pair) {
+      var host = document.getElementById(pair[0]);
+      var panel = document.getElementById(pair[1]);
+      var img = host && host.querySelector('img:not([data-tsc-backdrop])');
+      if (!img) return;
+      if (!desktop || !panel || !img.naturalWidth) { img.style.removeProperty('object-position'); return; }
+      var hr = host.getBoundingClientRect();
+      var room = panel.getBoundingClientRect().top - hr.top;
+      var shown = hr.width * img.naturalHeight / img.naturalWidth;
+      var top = Math.max(0, Math.min(hr.height - shown, (room - shown) / 2));
+      img.style.setProperty('object-position', '50% ' + Math.round(top) + 'px', 'important');
+    });
+  }
+  window.addEventListener('resize', fitCards);
+
   // Upcoming events. Dates past their day drop off; the section hides when none are left.
+  // tickets: paste the ticketing link to turn "Tickets coming soon" into a "Book tickets" button.
+  // City photos come from Wikimedia Commons; their licences require the credit line shown on the card.
+  var EV = '/assets/pages/sadhu-tiwari/events/';
   var EVENTS = [
-    { date: '2027-01-03', city: 'Amravati' },
-    { date: '2027-01-09', city: 'Pune' },
-    { date: '2027-01-16', city: 'Rewa, MP' }
+    { date: '2027-01-03', city: 'Amravati', tickets: '', photo: EV + 'amravati.webp', photoAlt: 'Ekvira Devi temple, Amravati',
+      credit: 'Ekvira Temple by Ranjit amravati, CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Ekvira_Temple.jpg' },
+    { date: '2027-01-09', city: 'Pune', tickets: '', photo: EV + 'pune.webp', photoAlt: 'Dagdusheth Halwai Ganpati temple lit up at night, Pune',
+      credit: 'Dagdusheth Ganpati by DesiBoy101, CC BY 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Dagadusheth_Halwai_Ganpati_Temple_illuminated_2.jpg' },
+    { date: '2027-01-16', city: 'Rewa, MP', tickets: '', photo: EV + 'rewa.webp', photoAlt: 'Vyankat Bhawan palace, Rewa',
+      credit: 'Vyankat Bhawan by Quabizabdul, CC BY 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Vyankat_Bhawan.jpg' }
   ];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -125,12 +150,18 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
       var p = e.date.split('-');
       var d = new Date(+p[0], +p[1] - 1, +p[2]);
       var long = DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_LONG[d.getMonth()] + ' ' + d.getFullYear();
+      var action = e.tickets
+        ? '<a class="tsc-sadhu-events__tickets" href="' + e.tickets + '" target="_blank" rel="noopener">Book tickets<span class="tsc-sr"> for ' + e.city + ' (opens in a new tab)</span></a>'
+        : '<span class="tsc-sadhu-events__tickets is-soon" aria-disabled="true">Tickets coming soon</span>';
       return '<li class="tsc-sadhu-events__item">' +
+        '<figure class="tsc-sadhu-events__photo"><img src="' + e.photo + '" alt="' + e.photoAlt + '" loading="lazy" width="800" height="450">' +
+        '<figcaption><a href="' + e.creditUrl + '" target="_blank" rel="noopener">' + e.credit + '</a></figcaption></figure>' +
+        '<div class="tsc-sadhu-events__body">' +
         '<time class="tsc-sadhu-events__date" datetime="' + e.date + '">' +
         '<span class="tsc-sadhu-events__day">' + d.getDate() + '</span>' +
         '<span class="tsc-sadhu-events__month">' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + '</span></time>' +
         '<div><p class="tsc-sadhu-events__city">' + e.city + '</p>' +
-        '<p class="tsc-sadhu-events__when">' + long + '</p></div></li>';
+        '<p class="tsc-sadhu-events__when">' + long + '</p></div></div>' + action + '</li>';
     }).join('');
     var section = document.createElement('section');
     section.id = 'tsc-sadhu-events';
@@ -159,7 +190,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     });
   }
 
-  function apply() { applyImages(); applyBackdrops(); applyVideo(); applyIcons(); applyEvents(); }
+  function apply() { applyImages(); applyBackdrops(); fitCards(); applyVideo(); applyIcons(); applyEvents(); }
   function boot() {
     apply();
     [100, 400, 1000, 2500, 5000, 8000].forEach(function (d) { setTimeout(apply, d); });

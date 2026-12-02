@@ -78,8 +78,8 @@
   }
   html body[data-page][class] #comp-mqhqa6z85 { margin-top: 12px !important; }
   html body[data-page][class] :is(#comp-mqhqa70h3, #comp-mqhqa70o, #comp-mqjlruc1, #comp-mqhqa70a) :is(p, span) { white-space: nowrap !important; }
-  /* The Artist cards: the whole photo sits in the part the title panel leaves visible. */
-  @media (min-width: 1025px) { html body[data-page][class] :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk) img:not([data-tsc-backdrop]) { object-position: 50% 24% !important; } }
+  /* The Artist cards: the whole photo sits at the top, above the title panel. */
+  @media (min-width: 1025px) { html body[data-page][class] main :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk) img:not([data-tsc-backdrop]) { object-position: 50% 0% !important; } }
   /* the larger milestone copy needs its box to grow instead of clipping */
   html body[data-page][class] :is(#comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7, #comp-mqhqa70j, #comp-mqhqa70w, #comp-mqjlruc3, #comp-mqhqa70c) {
     height: auto !important;
@@ -90,11 +90,10 @@
 /* ---------- 2. Whole photos ---------- */
 html body[data-page][class] :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk, #img-comp-mqhqa7052, #img-comp-mqhqa707, #img-comp-mqhqa70z5, #img-comp-mqjlrudj) {
   overflow: hidden !important;
+  isolation: isolate !important;
   background: var(--sadhu-ink) !important;
 }
 html body[data-page][class] :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk, #img-comp-mqhqa7052, #img-comp-mqhqa707, #img-comp-mqhqa70z5, #img-comp-mqjlrudj) img:not([data-tsc-backdrop]) {
-  position: relative !important;
-  z-index: 1 !important;
   object-fit: contain !important;
   object-position: 50% 50% !important;
 }
@@ -105,7 +104,7 @@ html body[data-page][class] img[data-tsc-backdrop] {
   height: calc(100% + 48px) !important;
   object-fit: cover !important;
   filter: blur(18px) brightness(0.55) saturate(1.1) !important;
-  z-index: 0 !important;
+  z-index: -1 !important;
   pointer-events: none !important;
 }
 
@@ -113,6 +112,7 @@ html body[data-page][class] img[data-tsc-backdrop] {
 .tsc-sadhu-events {
   grid-area: 7 / 1 / 8 / 2;
   position: relative;
+  pointer-events: auto;
   background: var(--sadhu-cream);
   padding: 96px 24px 104px;
   font-family: var(--sadhu-font-body);
@@ -154,12 +154,75 @@ html body[data-page][class] main > #comp-mqhqa75y { grid-area: 11 / 1 / 12 / 2 !
 }
 .tsc-sadhu-events__item {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 24px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 0 22px;
   border: 1.5px solid var(--sadhu-maroon);
   border-radius: 22px;
   background: var(--sadhu-cream);
+  overflow: hidden;
+}
+.tsc-sadhu-events__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--sadhu-ink);
+}
+.tsc-sadhu-events__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tsc-sadhu-events__photo figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(30, 15, 11, 0.7);
+  font-family: var(--sadhu-font-label);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.tsc-sadhu-events__photo figcaption a { color: var(--sadhu-cream); text-decoration: none; }
+.tsc-sadhu-events__photo figcaption a:hover { text-decoration: underline; }
+.tsc-sadhu-events__body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+}
+.tsc-sadhu-events__tickets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: auto 22px 0;
+  border: 1.5px solid var(--sadhu-maroon);
+  border-radius: 10px;
+  background: var(--sadhu-maroon);
+  color: var(--sadhu-cream);
+  font-family: var(--sadhu-font-label);
+  font-size: 18px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+a.tsc-sadhu-events__tickets:hover { background: var(--sadhu-cream); color: var(--sadhu-maroon); }
+.tsc-sadhu-events__tickets.is-soon {
+  background: transparent;
+  color: var(--sadhu-maroon);
+  border-style: dashed;
+  cursor: default;
+}
+.tsc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 .tsc-sadhu-events__date {
   flex: none;
@@ -211,10 +274,9 @@ html body[data-page][class] main > #comp-mqhqa75y { grid-area: 11 / 1 / 12 / 2 !
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .tsc-sadhu-events__cta a:hover { background: var(--sadhu-cream); color: var(--sadhu-maroon); }
-.tsc-sadhu-events__cta a:focus-visible,
-.tsc-sadhu-events__item:focus-visible { outline: 3px solid var(--sadhu-orange); outline-offset: 3px; }
+.tsc-sadhu-events a:focus-visible { outline: 3px solid var(--sadhu-orange); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .tsc-sadhu-events__cta a { transition: none; }
+  .tsc-sadhu-events__cta a, .tsc-sadhu-events__tickets { transition: none; }
 }
 
 /* ---------- 4. Phones and tablets ---------- */
@@ -421,7 +483,10 @@ html body[data-page][class] main > #comp-mqhqa75y { grid-area: 11 / 1 / 12 / 2 !
   .tsc-sadhu-events h2 { font-size: clamp(34px, 10vw, 52px); }
   .tsc-sadhu-events__intro { margin-bottom: 28px; font-size: var(--sadhu-body); }
   .tsc-sadhu-events__list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .tsc-sadhu-events__item { padding: 16px; gap: 16px; }
+  .tsc-sadhu-events__item { padding-bottom: 18px; gap: 16px; }
+  .tsc-sadhu-events__body { padding: 0 16px; gap: 16px; }
+  .tsc-sadhu-events__tickets { margin: 0 16px; font-size: 16px; }
+  @media (min-width: 600px) { .tsc-sadhu-events__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .tsc-sadhu-events__date { width: 76px; height: 76px; }
   .tsc-sadhu-events__day { font-size: 32px; }
   .tsc-sadhu-events__month { font-size: 15px; }

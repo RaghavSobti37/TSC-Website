@@ -122,7 +122,41 @@ html body[data-page][class] img[data-tsc-backdrop] {
    Row 9 of the page grid is a fixed 0px track, so Connect skips to row 10 (auto). */
 html body[data-page][class] main > #comp-mqhqa72r { grid-area: 8 / 1 / 9 / 2 !important; }
 html body[data-page][class] main > #comp-mqhqa74u { grid-area: 10 / 1 / 11 / 2 !important; }
-html body[data-page][class] main > #comp-mqhqa75y { grid-area: 11 / 1 / 12 / 2 !important; }
+html body[data-page][class] main > #comp-mqhqa75y { grid-area: 12 / 1 / 13 / 2 !important; }
+
+/* Link tree strip, right under Connect (same maroon), and the #discography anchor. */
+.tsc-sadhu-linktree {
+  grid-area: 11 / 1 / 12 / 2;
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  padding: 8px 20px 72px;
+  background: var(--sadhu-maroon);
+}
+.tsc-sadhu-linktree a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 0 32px;
+  border: 1.5px solid var(--sadhu-cream);
+  border-radius: 16px;
+  color: var(--sadhu-cream);
+  font-family: var(--sadhu-font-label);
+  font-size: 22px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tsc-sadhu-linktree a:hover { background: var(--sadhu-cream); color: var(--sadhu-maroon); }
+.tsc-sadhu-linktree a:focus-visible { outline: 3px solid var(--sadhu-cream); outline-offset: 4px; }
+.tsc-sadhu-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: 80px; }
+@media (prefers-reduced-motion: reduce) { .tsc-sadhu-linktree a { transition: none; } }
+@media (max-width: 1024px) {
+  .tsc-sadhu-linktree { padding: 0 20px 56px; }
+  .tsc-sadhu-linktree a { width: 100%; min-height: 56px; padding: 0 16px; font-size: 18px; text-align: center; }
+}
 .tsc-sadhu-events__inner {
   max-width: 1120px;
   margin: 0 auto;

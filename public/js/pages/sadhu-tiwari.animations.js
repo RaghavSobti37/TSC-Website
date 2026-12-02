@@ -119,49 +119,26 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
   }
   window.addEventListener('resize', fitCards);
 
-  // Upcoming events. Dates past their day drop off; the section hides when none are left.
-  // tickets: paste the ticketing link to turn "Tickets coming soon" into a "Book tickets" button.
-  // City photos come from Wikimedia Commons; their licences require the credit line shown on the card.
-  var EV = '/assets/pages/sadhu-tiwari/events/';
-  var EVENTS = [
-    { date: '2027-01-03', city: 'Amravati', tickets: '', photo: EV + 'amravati.webp', photoAlt: 'Ekvira Devi temple, Amravati',
-      credit: 'Ekvira Temple by Ranjit amravati, CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Ekvira_Temple.jpg' },
-    { date: '2027-01-09', city: 'Pune', tickets: '', photo: EV + 'pune.webp', photoAlt: 'Dagdusheth Halwai Ganpati temple lit up at night, Pune',
-      credit: 'Dagdusheth Ganpati by DesiBoy101, CC BY 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Dagadusheth_Halwai_Ganpati_Temple_illuminated_2.jpg' },
-    { date: '2027-01-16', city: 'Rewa, MP', tickets: '', photo: EV + 'rewa.webp', photoAlt: 'Vyankat Bhawan palace, Rewa',
-      credit: 'Vyankat Bhawan by Quabizabdul, CC BY 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Vyankat_Bhawan.jpg' }
-  ];
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  // Upcoming events (list lives in /js/sadhu-events.js, shared with the link tree).
   function applyEvents() {
-    if (document.getElementById('tsc-sadhu-events')) return;
+    var data = window.TSC_SADHU_EVENTS;
+    if (!data || document.getElementById('tsc-sadhu-events')) return;
     var main = document.querySelector('main');
     var before = document.getElementById('comp-mqhqa72r');
     if (!main || !before) return;
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    var upcoming = EVENTS.filter(function (e) {
-      var p = e.date.split('-');
-      return new Date(+p[0], +p[1] - 1, +p[2]) >= today;
-    });
+    var upcoming = data.upcoming();
     if (!upcoming.length) return;
     var items = upcoming.map(function (e) {
-      var p = e.date.split('-');
-      var d = new Date(+p[0], +p[1] - 1, +p[2]);
-      var long = DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_LONG[d.getMonth()] + ' ' + d.getFullYear();
-      var action = e.tickets
-        ? '<a class="tsc-sadhu-events__tickets" href="' + e.tickets + '" target="_blank" rel="noopener">Book tickets<span class="tsc-sr"> for ' + e.city + ' (opens in a new tab)</span></a>'
-        : '<span class="tsc-sadhu-events__tickets is-soon" aria-disabled="true">Tickets coming soon</span>';
       return '<li class="tsc-sadhu-events__item">' +
         '<figure class="tsc-sadhu-events__photo"><img src="' + e.photo + '" alt="' + e.photoAlt + '" loading="lazy" width="800" height="450">' +
         '<figcaption><a href="' + e.creditUrl + '" target="_blank" rel="noopener">' + e.credit + '</a></figcaption></figure>' +
         '<div class="tsc-sadhu-events__body">' +
         '<time class="tsc-sadhu-events__date" datetime="' + e.date + '">' +
-        '<span class="tsc-sadhu-events__day">' + d.getDate() + '</span>' +
-        '<span class="tsc-sadhu-events__month">' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + '</span></time>' +
+        '<span class="tsc-sadhu-events__day">' + e.day + '</span>' +
+        '<span class="tsc-sadhu-events__month">' + e.monthYear + '</span></time>' +
         '<div><p class="tsc-sadhu-events__city">' + e.city + '</p>' +
-        '<p class="tsc-sadhu-events__when">' + long + '</p></div></div>' + action + '</li>';
+        '<p class="tsc-sadhu-events__when">' + e.long + '</p></div></div>' +
+        data.ticketHtml(e, 'tsc-sadhu-events__tickets') + '</li>';
     }).join('');
     var section = document.createElement('section');
     section.id = 'tsc-sadhu-events';
@@ -174,6 +151,37 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
       '<div class="tsc-sadhu-events__cta"><a href="/book/sadhu-tiwari">Book Sadhu Tiwari for your event</a></div>' +
       '</div>';
     main.insertBefore(section, before);
+  }
+
+  // "Explore Music" in the hero points at #discography; give the section that anchor.
+  function applyAnchor() {
+    var disco = document.getElementById('comp-mqhqa72r');
+    if (!disco || document.getElementById('discography')) return;
+    var mark = document.createElement('span');
+    mark.id = 'discography';
+    mark.className = 'tsc-sadhu-anchor';
+    disco.insertBefore(mark, disco.firstChild);
+  }
+  function scrollToDiscography(ev) {
+    var a = ev.target.closest && ev.target.closest('a[href$="#discography"]');
+    var target = document.getElementById('discography');
+    if (!a || !target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#discography');
+  }
+  document.addEventListener('click', scrollToDiscography, true);
+
+  // Last thing on the page: a button to Sadhu's link tree.
+  function applyLinkTree() {
+    var main = document.querySelector('main');
+    if (!main || document.getElementById('tsc-sadhu-linktree')) return;
+    var section = document.createElement('section');
+    section.id = 'tsc-sadhu-linktree';
+    section.className = 'tsc-sadhu-linktree';
+    section.setAttribute('aria-label', 'All of Sadhu Tiwari’s links');
+    section.innerHTML = '<a href="/links/sadhu-tiwari">Open Sadhu’s link tree<span aria-hidden="true"> →</span></a>';
+    main.appendChild(section);
   }
 
   function applyIcons() {
@@ -190,7 +198,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     });
   }
 
-  function apply() { applyImages(); applyBackdrops(); fitCards(); applyVideo(); applyIcons(); applyEvents(); }
+  function apply() { applyImages(); applyBackdrops(); fitCards(); applyVideo(); applyIcons(); applyEvents(); applyAnchor(); applyLinkTree(); }
   function boot() {
     apply();
     [100, 400, 1000, 2500, 5000, 8000].forEach(function (d) { setTimeout(apply, d); });

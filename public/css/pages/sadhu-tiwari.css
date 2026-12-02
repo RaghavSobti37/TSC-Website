@@ -1,0 +1,676 @@
+/*
+ * /sadhu-tiwari only (linked from public/pages/sadhu-tiwari.html, built on the YUGM layout).
+ * 1. One type scale: Signika headlines, the page's body font for paragraphs, its label font for small lines.
+ * 2. Whole photos in The Artist cards and the milestone timeline (no cropping).
+ * 3. Upcoming events section (markup injected by /js/pages/sadhu-tiwari.animations.js).
+ * 4. Phone and tablet layout (<= 1024px), replacing the template's scaled-down desktop hero.
+ * "html body[data-page][class]" outranks the shared yugm phone sheet (body[data-page="yugm"] #id).
+ */
+:root {
+  --sadhu-font-head: signika, sans-serif;
+  --sadhu-font-body: wfont_68aed7_1615e2f9d1214a96a88382b24d67727b, wf_1615e2f9d1214a96a88382b24, orig_alan_sans_medium, sans-serif;
+  --sadhu-font-label: wfont_834fa9_d08c6fe9ca9b47ccb21ecdcb74412010, wf_d08c6fe9ca9b47ccb21ecdcb7, orig_alan_sans_light, sans-serif;
+  --sadhu-cream: #ffecd1;
+  --sadhu-maroon: #6d2034;
+  --sadhu-copper: #ad6517;
+  --sadhu-orange: #b74b02;
+  --sadhu-brown: #592314;
+  --sadhu-ink: #1e0f0b;
+  --sadhu-body: 20px;
+  --sadhu-label: 22px;
+  --sadhu-sub: 30px;
+}
+
+/* ---------- 1. Type scale (desktop) ---------- */
+@media (min-width: 1025px) {
+  /* body copy */
+  html body[data-page][class] :is(#comp-mqhqa6z3, #comp-mqhqa6za, #comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7) :is(p, span) {
+    font-family: var(--sadhu-font-body) !important;
+    font-size: var(--sadhu-body) !important;
+    line-height: 1.6 !important;
+  }
+  html body[data-page][class] #comp-mqhqa6yf :is(p, span) {
+    font-size: 22px !important;
+    line-height: 1.55 !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv2e3, #comp-mqjigv3y4) :is(p, span) {
+    font-family: var(--sadhu-font-body) !important;
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+  }
+  /* sub-headings */
+  html body[data-page][class] #comp-mqhqa6z85 :is(p, span) {
+    font-size: var(--sadhu-sub) !important;
+    line-height: 1.2 !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa70j, #comp-mqhqa70w, #comp-mqjlruc3, #comp-mqhqa70c) :is(p, span) {
+    font-size: var(--sadhu-sub) !important;
+    line-height: 1.15 !important;
+  }
+  /* small lines */
+  html body[data-page][class] :is(#comp-mqhqa6yz, #comp-mqhqa70h3, #comp-mqhqa70o, #comp-mqjlruc1, #comp-mqhqa70a, #comp-mqhqa75n) :is(p, span) {
+    font-size: var(--sadhu-label) !important;
+    line-height: 1.45 !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv2u1, #comp-mqjigv49) p:last-child span {
+    font-size: var(--sadhu-label) !important;
+  }
+  html body[data-page][class] #comp-mqhqa738 :is(p, span) {
+    font-size: 28px !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa745__"], [id^="comp-mqi6gg5v4__"]) :is(p, span) {
+    font-size: 24px !important;
+  }
+  html body[data-page][class] #comp-mqhqa6z05 > [class$="-container"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
+    height: auto !important;
+    padding: 40px 32px !important;
+  }
+  html body[data-page][class] #comp-mqhqa6z05 > [class$="-container"] > [id^="comp-"] {
+    position: relative !important;
+    grid-area: auto !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  html body[data-page][class] #comp-mqhqa6z85 { margin-top: 12px !important; }
+  html body[data-page][class] :is(#comp-mqhqa70h3, #comp-mqhqa70o, #comp-mqjlruc1, #comp-mqhqa70a) :is(p, span) { white-space: nowrap !important; }
+  /* The Artist cards: the whole photo sits at the top, above the title panel. */
+  @media (min-width: 1025px) { html body[data-page][class] main :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk) img:not([data-tsc-backdrop]) { object-position: 50% 0% !important; } }
+  /* the larger milestone copy needs its box to grow instead of clipping */
+  html body[data-page][class] :is(#comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7, #comp-mqhqa70j, #comp-mqhqa70w, #comp-mqjlruc3, #comp-mqhqa70c) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+
+/* ---------- 2. Whole photos ---------- */
+html body[data-page][class] :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk, #img-comp-mqhqa7052, #img-comp-mqhqa707, #img-comp-mqhqa70z5, #img-comp-mqjlrudj) {
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: var(--sadhu-ink) !important;
+}
+html body[data-page][class] :is(#img-comp-mqjjks9s, #img-comp-mqjimmpk, #img-comp-mqhqa7052, #img-comp-mqhqa707, #img-comp-mqhqa70z5, #img-comp-mqjlrudj) img:not([data-tsc-backdrop]) {
+  object-fit: contain !important;
+  object-position: 50% 50% !important;
+}
+html body[data-page][class] img[data-tsc-backdrop] {
+  position: absolute !important;
+  inset: -24px !important;
+  width: calc(100% + 48px) !important;
+  height: calc(100% + 48px) !important;
+  object-fit: cover !important;
+  filter: blur(18px) brightness(0.55) saturate(1.1) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* ---------- 3. Upcoming events ---------- */
+.tsc-sadhu-events {
+  grid-area: 7 / 1 / 8 / 2;
+  position: relative;
+  pointer-events: auto;
+  background: var(--sadhu-cream);
+  padding: 96px 24px 104px;
+  font-family: var(--sadhu-font-body);
+  color: var(--sadhu-brown);
+}
+/* The new section takes the discography's row and the discography moves down one.
+   Row 9 of the page grid is a fixed 0px track, so Connect skips to row 10 (auto). */
+html body[data-page][class] main > #comp-mqhqa72r { grid-area: 8 / 1 / 9 / 2 !important; }
+html body[data-page][class] main > #comp-mqhqa74u { grid-area: 10 / 1 / 11 / 2 !important; }
+html body[data-page][class] main > #comp-mqhqa75y { grid-area: 12 / 1 / 13 / 2 !important; }
+
+/* Link tree strip, right under Connect (same maroon), and the #discography anchor. */
+.tsc-sadhu-linktree {
+  grid-area: 11 / 1 / 12 / 2;
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  padding: 8px 20px 72px;
+  background: var(--sadhu-maroon);
+}
+.tsc-sadhu-linktree a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 0 32px;
+  border: 1.5px solid var(--sadhu-cream);
+  border-radius: 16px;
+  color: var(--sadhu-cream);
+  font-family: var(--sadhu-font-label);
+  font-size: 22px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tsc-sadhu-linktree a:hover { background: var(--sadhu-cream); color: var(--sadhu-maroon); }
+.tsc-sadhu-linktree a:focus-visible { outline: 3px solid var(--sadhu-cream); outline-offset: 4px; }
+.tsc-sadhu-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: 80px; }
+@media (prefers-reduced-motion: reduce) { .tsc-sadhu-linktree a { transition: none; } }
+@media (max-width: 1024px) {
+  .tsc-sadhu-linktree { padding: 0 20px 56px; }
+  .tsc-sadhu-linktree a { width: 100%; min-height: 56px; padding: 0 16px; font-size: 18px; text-align: center; }
+}
+.tsc-sadhu-events__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.tsc-sadhu-events h2 {
+  margin: 0 0 12px;
+  font-family: var(--sadhu-font-head);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.05;
+  color: var(--sadhu-maroon);
+  text-align: center;
+}
+.tsc-sadhu-events__intro {
+  margin: 0 auto 48px;
+  max-width: 640px;
+  font-size: var(--sadhu-body);
+  line-height: 1.6;
+  color: var(--sadhu-copper);
+  text-align: center;
+}
+.tsc-sadhu-events__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.tsc-sadhu-events__item {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 0 22px;
+  border: 1.5px solid var(--sadhu-maroon);
+  border-radius: 22px;
+  background: var(--sadhu-cream);
+  overflow: hidden;
+}
+.tsc-sadhu-events__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--sadhu-ink);
+}
+.tsc-sadhu-events__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tsc-sadhu-events__photo figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(30, 15, 11, 0.7);
+  font-family: var(--sadhu-font-label);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.tsc-sadhu-events__photo figcaption a { color: var(--sadhu-cream); text-decoration: none; }
+.tsc-sadhu-events__photo figcaption a:hover { text-decoration: underline; }
+.tsc-sadhu-events__body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+}
+.tsc-sadhu-events__tickets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: auto 22px 0;
+  border: 1.5px solid var(--sadhu-maroon);
+  border-radius: 10px;
+  background: var(--sadhu-maroon);
+  color: var(--sadhu-cream);
+  font-family: var(--sadhu-font-label);
+  font-size: 18px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+a.tsc-sadhu-events__tickets:hover { background: var(--sadhu-cream); color: var(--sadhu-maroon); }
+.tsc-sadhu-events__tickets.is-soon {
+  background: transparent;
+  color: var(--sadhu-maroon);
+  border-style: dashed;
+  cursor: default;
+}
+.tsc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tsc-sadhu-events__date {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 16px;
+  background: var(--sadhu-maroon);
+  color: var(--sadhu-cream);
+  font-family: var(--sadhu-font-head);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+.tsc-sadhu-events__day { display: block; font-size: 40px; }
+.tsc-sadhu-events__month { display: block; margin-top: 4px; font-size: 18px; }
+.tsc-sadhu-events__city {
+  margin: 0;
+  font-family: var(--sadhu-font-head);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--sadhu-maroon);
+}
+.tsc-sadhu-events__when {
+  margin: 6px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--sadhu-copper);
+}
+.tsc-sadhu-events__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+.tsc-sadhu-events__cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1.5px solid var(--sadhu-maroon);
+  border-radius: 10px;
+  background: var(--sadhu-maroon);
+  color: var(--sadhu-cream);
+  font-family: var(--sadhu-font-label);
+  font-size: 20px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tsc-sadhu-events__cta a:hover { background: var(--sadhu-cream); color: var(--sadhu-maroon); }
+.tsc-sadhu-events a:focus-visible { outline: 3px solid var(--sadhu-orange); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .tsc-sadhu-events__cta a, .tsc-sadhu-events__tickets { transition: none; }
+}
+
+/* ---------- 4. Phones and tablets ---------- */
+@media (max-width: 1024px) {
+  :root { --sadhu-body: 18px; --sadhu-label: 16px; --sadhu-sub: 24px; }
+
+  /* Hero: photo on top, then name, intro and both buttons (template shrank the desktop hero to ~6px text). */
+  html body[data-page][class] #comp-mqhqa6xg,
+  html body[data-page][class] #comp-mqhqa6xg > .comp-mqhqa6xg-container {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  html body[data-page][class] #comp-mqhqa6xg .comp-mqhqa6xg-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 14px 12px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 44px !important;
+  }
+  html body[data-page][class] #comp-mqhqa6xg .comp-mqhqa6xg-container > [id^="comp-"] {
+    position: relative !important;
+    inset: auto !important;
+    grid-area: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    max-width: 100% !important;
+  }
+  html body[data-page][class] #comp-mqhqa6y01 {
+    order: 0 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    margin: 0 0 6px !important;
+  }
+  html body[data-page][class] #comp-mqhqa6y01 :is(wow-image, img) {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 25% !important;
+  }
+  html body[data-page][class] #comp-mqhqa6y3 { order: 1 !important; flex: 0 0 100% !important; width: 100% !important; padding: 0 20px !important; box-sizing: border-box !important; }
+  html body[data-page][class] #comp-mqhqa6y3 h2,
+  html body[data-page][class] #comp-mqhqa6y3 h2 span {
+    font-size: clamp(40px, 11vw, 64px) !important;
+    line-height: 1.05 !important;
+  }
+  html body[data-page][class] #comp-mqhqa6yf { order: 2 !important; flex: 0 0 100% !important; width: 100% !important; padding: 0 20px !important; box-sizing: border-box !important; height: auto !important; top: 0 !important; }
+  html body[data-page][class] #comp-mqhqa6yf :is(p, span) {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa6yj, #comp-mqhqa6yh) {
+    order: 3 !important;
+    flex: 1 1 35% !important;
+    width: auto !important;
+    height: 52px !important;
+    min-width: 0 !important;
+    margin-top: 8px !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa6yj, #comp-mqhqa6yh) :is(a, button) { width: 100% !important; height: 100% !important; }
+  html body[data-page][class] #comp-mqhqa6yj { margin-left: 20px !important; }
+  html body[data-page][class] #comp-mqhqa6yh { margin-right: 20px !important; }
+  html body[data-page][class] :is(#comp-mqhqa6yj, #comp-mqhqa6yh) span {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Who is / vision */
+  html body[data-page][class] #comp-mqhqa6yx h2,
+  html body[data-page][class] #comp-mqhqa6yx h2 span { font-size: clamp(28px, 8vw, 40px) !important; white-space: normal !important; }
+  html body[data-page][class] #comp-mqhqa6yu1 > [class$="-container"] {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    height: auto !important;
+    padding: 36px 24px !important;
+  }
+  html body[data-page][class] #comp-mqhqa6yu1 > [class$="-container"] > [id^="comp-"] {
+    position: relative !important;
+    grid-area: auto !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  html body[data-page][class] #comp-mqhqa6yu1 { min-height: 0 !important; height: auto !important; padding: 0 !important; }
+  html body[data-page][class] #comp-mqhqa6yz { width: 100% !important; height: auto !important; }
+  html body[data-page][class] #comp-mqhqa6yz :is(p, span) { font-size: 19px !important; line-height: 1.5 !important; }
+  html body[data-page][class] :is(#comp-mqhqa6z3, #comp-mqhqa6za) :is(p, span) {
+    font-family: var(--sadhu-font-body) !important;
+    font-size: var(--sadhu-body) !important;
+    line-height: 1.6 !important;
+  }
+  html body[data-page][class] #comp-mqhqa6z85 :is(p, span) { font-size: 28px !important; }
+
+  /* The Artist: heading first, each card shows its whole photo, title and credits. */
+  html body[data-page][class] #comp-mqjigv1b {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    height: auto !important;
+    padding: 48px 20px !important;
+  }
+  html body[data-page][class] #comp-mqjigv21 .comp-mqjigv21-container,
+  html body[data-page][class] #comp-mqjigv24 .comp-mqjigv24-container,
+  html body[data-page][class] #comp-mqjigv3o .comp-mqjigv3o-container {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv21, #comp-mqjigv3l, #comp-mqjigv24, #comp-mqjigv3o, #comp-mqjigv265, #comp-mqjigv3q, #comp-mqjigv2c, #comp-mqjigv3w) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  html body[data-page][class] #comp-mqjigv21 { border: 0 !important; overflow: visible !important; }
+  html body[data-page][class] #comp-mqjdcptb {
+    order: -1 !important;
+    width: 100% !important;
+    margin: 0 0 20px !important;
+  }
+  html body[data-page][class] #comp-mqjdcptb :is(p, span, h2) {
+    font-family: var(--sadhu-font-head) !important;
+    font-size: clamp(34px, 10vw, 52px) !important;
+    font-weight: 700 !important;
+    line-height: 1.05 !important;
+    color: var(--sadhu-brown) !important;
+    -webkit-text-stroke: 0 !important;
+    text-align: center !important;
+  }
+  html body[data-page][class] :is(#comp-mqjimmpk, #comp-mqjjks9s) {
+    display: block !important;
+    position: relative !important;
+    order: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: 0 !important;
+    grid-area: auto !important;
+  }
+  html body[data-page][class] :is(#comp-mqjimmpk, #comp-mqjjks9s) :is(wow-image, img:not([data-tsc-backdrop])) {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv265, #comp-mqjigv3q) { order: 1 !important; position: relative !important; top: auto !important; margin: 0 !important; transform: none !important; }
+  html body[data-page][class] :is(#comp-mqjigv265, #comp-mqjigv3q),
+  html body[data-page][class] :is(#comp-mqjigv265, #comp-mqjigv3q) > [class$="-container"] {
+    padding: 20px !important;
+    gap: 10px !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv2e3, #comp-mqjigv3y4) {
+    opacity: 1 !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv2e3, #comp-mqjigv3y4) :is(p, span) {
+    font-family: var(--sadhu-font-body) !important;
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+  }
+  html body[data-page][class] :is(#comp-mqjigv2u1, #comp-mqjigv49) p:first-child span { font-size: 30px !important; line-height: 1.1 !important; }
+  html body[data-page][class] :is(#comp-mqjigv2u1, #comp-mqjigv49) p:last-child span { font-size: var(--sadhu-label) !important; }
+
+  /* Achievements: room for the two-line heading under the torn edge, one alignment, bigger copy. */
+  html body[data-page][class] :is(#comp-mqhqa6zv, #comp-mqhqa700) { display: none !important; }
+  html body[data-page][class] #comp-mqhqa6zr { padding-top: 40px !important; height: auto !important; }
+  html body[data-page][class] #comp-mqhqa711 h2,
+  html body[data-page][class] #comp-mqhqa711 h2 span { font-size: clamp(32px, 9vw, 48px) !important; line-height: 1.08 !important; text-align: left !important; }
+  html body[data-page][class] :is(#comp-mqhqa70h3, #comp-mqhqa70o, #comp-mqjlruc1, #comp-mqhqa70a, #comp-mqhqa70j, #comp-mqhqa70w, #comp-mqjlruc3, #comp-mqhqa70c, #comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7) {
+    width: 100% !important;
+    margin: 0 !important;
+    left: 0 !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa70h3, #comp-mqhqa70o, #comp-mqjlruc1, #comp-mqhqa70a, #comp-mqhqa70j, #comp-mqhqa70w, #comp-mqjlruc3, #comp-mqhqa70c, #comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7) :is(p, span) {
+    text-align: left !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa70h3, #comp-mqhqa70o, #comp-mqjlruc1, #comp-mqhqa70a) :is(p, span) { font-size: var(--sadhu-label) !important; }
+  html body[data-page][class] :is(#comp-mqhqa70j, #comp-mqhqa70w, #comp-mqjlruc3, #comp-mqhqa70c) :is(p, span) { font-size: var(--sadhu-sub) !important; line-height: 1.12 !important; }
+  html body[data-page][class] :is(#comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7) {
+    opacity: 1 !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa70k7, #comp-mqhqa70x7, #comp-mqjlruc5, #comp-mqhqa70d7) :is(p, span) {
+    font-family: var(--sadhu-font-body) !important;
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+  }
+
+  @media (min-width: 600px) {
+    html body[data-page][class] #comp-mqhqa6y01 { aspect-ratio: 16 / 9 !important; }
+    html body[data-page][class] #comp-mqhqa6zn5 { aspect-ratio: 4 / 3 !important; height: auto !important; }
+  }
+
+  /* Events */
+  .tsc-sadhu-events { padding: 56px 20px 64px; }
+  .tsc-sadhu-events h2 { font-size: clamp(34px, 10vw, 52px); }
+  .tsc-sadhu-events__intro { margin-bottom: 28px; font-size: var(--sadhu-body); }
+  .tsc-sadhu-events__list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .tsc-sadhu-events__item { padding-bottom: 18px; gap: 16px; }
+  .tsc-sadhu-events__body { padding: 0 16px; gap: 16px; }
+  .tsc-sadhu-events__tickets { margin: 0 16px; font-size: 16px; }
+  @media (min-width: 600px) { .tsc-sadhu-events__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tsc-sadhu-events__date { width: 76px; height: 76px; }
+  .tsc-sadhu-events__day { font-size: 32px; }
+  .tsc-sadhu-events__month { font-size: 15px; }
+  .tsc-sadhu-events__city { font-size: 24px; }
+  .tsc-sadhu-events__when { font-size: 16px; }
+  .tsc-sadhu-events__cta { margin-top: 28px; }
+  .tsc-sadhu-events__cta a { width: 100%; justify-content: center; font-size: 18px; }
+
+  /* Discography: no oversized logo, heading first, tracks as photo-over-caption cards. */
+  html body[data-page][class] :is(#comp-mqhqa72z1, #comp-mqhqa734) { display: none !important; }
+  html body[data-page][class] #comp-mqhqa72r { height: auto !important; }
+  html body[data-page][class] #comp-mqhqa72r > [class$="-container"],
+  html body[data-page][class] #comp-mqhqa72r.comp-mqhqa72r-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 48px 16px 56px !important;
+    height: auto !important;
+  }
+  html body[data-page][class] #comp-mqhqa72u2 {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  html body[data-page][class] #comp-mqhqa72u2 > .comp-mqhqa72u2-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    height: auto !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa736, #comp-mqhqa738) { margin: 0 !important; height: auto !important; }
+  html body[data-page][class] #comp-mqhqa736 :is(p, span, h2) {
+    font-family: var(--sadhu-font-head) !important;
+    font-size: clamp(34px, 10vw, 52px) !important;
+    line-height: 1.05 !important;
+    color: var(--sadhu-orange) !important;
+    -webkit-text-stroke: 0 !important;
+  }
+  html body[data-page][class] #comp-mqhqa738 :is(p, span) {
+    font-family: var(--sadhu-font-label) !important;
+    font-size: var(--sadhu-label) !important;
+    font-weight: 400 !important;
+    color: var(--sadhu-copper) !important;
+  }
+  html body[data-page][class] #comp-mqhqa73a { margin: 12px 0 0 !important; height: auto !important; }
+  html body[data-page][class] #comp-mqi6hst3 > [class$="-container"],
+  html body[data-page][class] #comp-mqi6hst3 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    height: auto !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa73c2, #comp-mqi6gg5f) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa73k__"], [id^="comp-mqi6gg5k__"]) {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa73q4__"], [id^="comp-mqi6gg5m4__"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: var(--sadhu-orange) !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa73t2__"], [id^="comp-mqi6gg5o2__"]) {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: 0 !important;
+    background: var(--sadhu-ink) !important;
+  }
+  html body[data-page][class] :is([id^="img-comp-mqhqa73t2__"], [id^="img-comp-mqi6gg5o2__"]) :is(img) {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqjsblc5__"], [id^="comp-mqi6gg5q2__"]) {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    background: none !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqjsblc5__"], [id^="comp-mqhqa73w__"], [id^="comp-mqi6gg5q2__"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa73w__"], [id^="comp-mqhqa73z__"], [id^="comp-mqi6gg5s3__"]) {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa73z__"], [id^="comp-mqi6gg5s3__"]) { padding: 10px 10px 12px !important; gap: 2px !important; }
+  html body[data-page][class] :is([id^="comp-mqhqa7403__"], [id^="comp-mqi6gg5t4__"], [id^="comp-mqhqa745__"], [id^="comp-mqi6gg5v4__"]) {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  html body[data-page][class] :is([id^="comp-mqhqa7403__"], [id^="comp-mqi6gg5t4__"]) :is(p, span, h2, h3) { font-size: 18px !important; line-height: 1.2 !important; }
+  html body[data-page][class] :is([id^="comp-mqhqa745__"], [id^="comp-mqi6gg5v4__"]) :is(p, span) { font-size: 15px !important; line-height: 1.35 !important; }
+  /* play / Spotify badge sits on the photo's corner */
+  html body[data-page][class] :is([id^="comp-mqhqa74n1__"], [id^="comp-mqi6gg5z5__"]) {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 4 !important;
+  }
+
+  /* Connect: heading first, then the four buttons */
+  html body[data-page][class] #comp-mqhqa74u > .comp-mqhqa74u-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 72px 20px 56px !important;
+  }
+  html body[data-page][class] #comp-mqhqa75n { order: 1 !important; margin: 0 !important; }
+  html body[data-page][class] #comp-mqhqa75p { order: 2 !important; margin: 0 0 12px !important; height: auto !important; }
+  html body[data-page][class] #comp-mqhqa75n :is(p, span) { font-size: var(--sadhu-label) !important; }
+  html body[data-page][class] #comp-mqhqa75p :is(p, span) { font-size: clamp(30px, 9vw, 44px) !important; line-height: 1.1 !important; }
+  html body[data-page][class] :is(#comp-mqhqa75f, #comp-mqhqa75j, #comp-mqhqa75r, #comp-mqhqa75v) {
+    order: 3 !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+  }
+  html body[data-page][class] :is(#comp-mqhqa75f, #comp-mqhqa75j, #comp-mqhqa75r, #comp-mqhqa75v) span {
+    font-size: 20px !important;
+    white-space: nowrap !important;
+  }
+}

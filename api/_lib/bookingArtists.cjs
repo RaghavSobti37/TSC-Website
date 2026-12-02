@@ -13,12 +13,12 @@ module.exports = [
     thumb: '/assets/pages/sadhu-tiwari/cutout.webp',
     shareImage: '/assets/pages/sadhu-tiwari/share.jpg',
     imageAlt: 'Sadhu Tiwari singing live on stage',
-    role: 'Singer, songwriter and film composer',
+    role: 'Film composer and singer-songwriter',
     pageTitle: 'Book Sadhu Tiwari for Live Shows & Events',
     metaDescription:
-      'Book Sadhu Tiwari, the voice and composer behind Parvati from Hanuman Ansh, for concerts, festivals, devotional nights, weddings and corporate events. Send a booking request to The Shakti Collective.',
+      'Book Sadhu Tiwari, the film composer and voice behind Parvati from Hanuman Ansh, for concerts, festivals, devotional nights, weddings and corporate events. Send a booking request to The Shakti Collective.',
     intro:
-      "A professor-turned-singer, songwriter and film composer, Sadhu Tiwari brings together India's spiritual and folk traditions with the sound of modern music. Best known for Parvati from Hanuman Ansh, his original compositions and powerful live performances connect with audiences across generations.",
+      "A professor-turned film composer and singer-songwriter, Sadhu Tiwari brings together India's spiritual and folk traditions with the sound of modern music. Best known for Parvati from Hanuman Ansh, his original compositions and powerful live performances connect with audiences across generations.",
     liveNote:
       'His live performances go beyond a conventional concert: an immersive, high-energy experience where devotion, emotion and collective celebration bring audiences closer to the Divine.',
     highlights: [

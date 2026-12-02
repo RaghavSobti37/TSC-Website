@@ -26,7 +26,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     'img-comp-mqhqa7052': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
     'img-comp-mqhqa707': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqhqa70z5': [Y + 'fOQ_4x9Gmok/maxresdefault.jpg', '50% 40%'],
-    'img-comp-mqjlrudj': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
+    'img-comp-mqjlrudj': [Y + 'hzZemQVdTJw/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqjjks9s': [Y + 'xpUh21LdPuI/maxresdefault.jpg', '50% 50%'],
     'img-comp-mqjimmpk': [Y + 'Q4SQb0iSVas/maxresdefault.jpg', '70% 40%'],
     'img-comp-mqhqa73t2__item1': [Y + 'rjfxLq3OQ0w/maxresdefault.jpg', '50% 50%'],
@@ -37,6 +37,8 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     'img-comp-mqi6gg5o2__item-j9plerjk': ['https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a2/02/eb/a202eb0e-9f54-ae1f-ff42-52e2221e25bd/840214416545.png/600x600bb.jpg', '50% 50%']
   };
   var VIDEO_BOX = 'comp-mqji4hyt';
+  // Shown whole (object-fit: contain in /css/pages/sadhu-tiwari.css) over a blurred copy of the same photo.
+  var WHOLE = ['img-comp-mqjjks9s', 'img-comp-mqjimmpk', 'img-comp-mqhqa7052', 'img-comp-mqhqa707', 'img-comp-mqhqa70z5', 'img-comp-mqjlrudj'];
 
   function applyImages() {
     Object.keys(IMAGES).forEach(function (id) {
@@ -79,6 +81,70 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
 
   // The Apple Music button reuses YUGM's Facebook slot; show a music icon instead.
   var NOTE_PATH = 'M19 3v12.5a3 3 0 1 1-2-2.8V8.2l-8 1.8v7.5a3 3 0 1 1-2-2.8V6l12-3Z';
+  function applyBackdrops() {
+    WHOLE.forEach(function (id) {
+      var host = document.getElementById(id);
+      var img = host && host.querySelector('img:not([data-tsc-backdrop])');
+      if (!img) return;
+      var back = host.querySelector('img[data-tsc-backdrop]');
+      if (!back) {
+        back = document.createElement('img');
+        back.setAttribute('data-tsc-backdrop', '1');
+        back.setAttribute('aria-hidden', 'true');
+        back.alt = '';
+        back.loading = 'lazy';
+        host.insertBefore(back, host.firstChild);
+      }
+      var src = img.getAttribute('src');
+      if (src && back.getAttribute('src') !== src) back.setAttribute('src', src);
+    });
+  }
+
+  // Upcoming events. Dates past their day drop off; the section hides when none are left.
+  var EVENTS = [
+    { date: '2027-01-03', city: 'Amravati' },
+    { date: '2027-01-09', city: 'Pune' },
+    { date: '2027-01-16', city: 'Rewa, MP' }
+  ];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function applyEvents() {
+    if (document.getElementById('tsc-sadhu-events')) return;
+    var main = document.querySelector('main');
+    var before = document.getElementById('comp-mqhqa72r');
+    if (!main || !before) return;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var upcoming = EVENTS.filter(function (e) {
+      var p = e.date.split('-');
+      return new Date(+p[0], +p[1] - 1, +p[2]) >= today;
+    });
+    if (!upcoming.length) return;
+    var items = upcoming.map(function (e) {
+      var p = e.date.split('-');
+      var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      var long = DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_LONG[d.getMonth()] + ' ' + d.getFullYear();
+      return '<li class="tsc-sadhu-events__item">' +
+        '<time class="tsc-sadhu-events__date" datetime="' + e.date + '">' +
+        '<span class="tsc-sadhu-events__day">' + d.getDate() + '</span>' +
+        '<span class="tsc-sadhu-events__month">' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + '</span></time>' +
+        '<div><p class="tsc-sadhu-events__city">' + e.city + '</p>' +
+        '<p class="tsc-sadhu-events__when">' + long + '</p></div></li>';
+    }).join('');
+    var section = document.createElement('section');
+    section.id = 'tsc-sadhu-events';
+    section.className = 'tsc-sadhu-events';
+    section.setAttribute('aria-labelledby', 'tsc-sadhu-events-title');
+    section.innerHTML = '<div class="tsc-sadhu-events__inner">' +
+      '<h2 id="tsc-sadhu-events-title">Upcoming Events</h2>' +
+      '<p class="tsc-sadhu-events__intro">Catch Sadhu Tiwari live on stage.</p>' +
+      '<ul class="tsc-sadhu-events__list">' + items + '</ul>' +
+      '<div class="tsc-sadhu-events__cta"><a href="/book/sadhu-tiwari">Book Sadhu Tiwari for your event</a></div>' +
+      '</div>';
+    main.insertBefore(section, before);
+  }
+
   function applyIcons() {
     ['comp-mqhqa75r'].forEach(function (id) {
       var host = document.getElementById(id);
@@ -93,7 +159,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     });
   }
 
-  function apply() { applyImages(); applyVideo(); applyIcons(); }
+  function apply() { applyImages(); applyBackdrops(); applyVideo(); applyIcons(); applyEvents(); }
   function boot() {
     apply();
     [100, 400, 1000, 2500, 5000, 8000].forEach(function (d) { setTimeout(apply, d); });

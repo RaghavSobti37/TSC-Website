@@ -2,14 +2,14 @@
 
 URL: https://theshakticollective.in/sadhu-tiwari
 
-Singer | Composer | Lyricist | Music Director
+Film Composer | Singer-Songwriter | Music Director
 
 Bringing India's devotional heritage and regional folk soul into contemporary cinema and live performance, Sadhu Tiwari creates music rooted in tradition yet contemporary in expression. With over 15 years in the industry, he has worked across Hindi cinema, independent music and devotional compositions.
 
 ## Highlights
 
 - Best Music Director, Jagran Film Festival Awards 2026 (Hanuman Ansh)
-- "Jab Zid Par Aa Gayi Parvati" (Hanuman Ansh): 364M+ plays on YouTube Music; No. 1 on India's YouTube Daily Music Charts, No. 2 globally
+- "Parvati" (Hanuman Ansh): 364M+ plays on YouTube Music; No. 1 on India's YouTube Daily Music Charts, No. 2 globally
 - 418M+ plays across his five Hanuman Ansh songs: Parvati, Aavagaman, Hey Kharari, Bajrang Baanka, Saasa Haale
 - Performed "Parvati" at Bhajan Clubbing, New Delhi, with Prime Minister Narendra Modi on the khanjari
 - Performed "Awadhiya Ke Raja" (Nayyi Navelli) at Ram Ki Paidi, Ayodhya

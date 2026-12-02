@@ -5236,8 +5236,8 @@
     var bio = card.querySelector('#comp-sdhtw8rt44');
     if (bio) {
       var paragraphs = bio.querySelectorAll('p');
-      if (paragraphs[0]) paragraphs[0].textContent = 'Singer, composer, lyricist and music director bringing India’s devotional heritage and regional folk soul into contemporary cinema and live performance.';
-      if (paragraphs[1]) paragraphs[1].textContent = 'The voice behind Hanuman Ansh’s “Jab Zid Par Aa Gayi Parvati” and Best Music Director at the Jagran Film Festival Awards 2026.';
+      if (paragraphs[0]) paragraphs[0].textContent = 'Film composer, singer-songwriter and music director bringing India’s devotional heritage and regional folk soul into contemporary cinema and live performance.';
+      if (paragraphs[1]) paragraphs[1].textContent = 'The voice behind Hanuman Ansh’s “Parvati” and Best Music Director at the Jagran Film Festival Awards 2026.';
     }
     var img = card.querySelector('#comp-sdhtw8rsv img');
     if (img) {

@@ -153,8 +153,8 @@
     <p class="bio">A professor-turned film composer and singer-songwriter blending India&rsquo;s spiritual and folk traditions with modern sound. Best known for Parvati from Hanuman Ansh.</p>
     <ul class="stats" aria-label="Highlights">
       <li><strong>Best Music Director</strong>JFF Awards 2026</li>
-      <li><strong>364M+</strong>Parvati plays on YouTube Music</li>
-      <li><strong>4.4M+</strong>monthly Spotify listeners</li>
+      <li><strong>1B+</strong>Parvati plays across social media</li>
+      <li><strong>4.5M+</strong>monthly Spotify listeners</li>
     </ul>
 
     <ul class="links">
@@ -175,7 +175,7 @@
     <ul class="links">
       <li><a class="link link--highlight" href="https://www.youtube.com/watch?v=Q4SQb0iSVas" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
-        <span>Parvati<small>Hanuman Ansh · 364M+ plays on YouTube Music</small></span></a></li>
+        <span>Parvati<small>Hanuman Ansh · 1B+ plays across social media</small></span></a></li>
       <li><a class="link" href="https://www.youtube.com/watch?v=xpUh21LdPuI" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
         <span>Aavagaman<small>Official music video · Hanuman Ansh</small></span></a></li>
@@ -223,9 +223,11 @@
 
     <a class="brand" href="/artists">Powered by <strong>The Shakti Collective</strong></a>
   </main>
-  <script src="/js/sadhu-events.js?v=1"></script>
+  <script src="/js/sadhu-events.js?v=2"></script>
   <script>
-    (function () {
+    // The build (scripts/optimize-assets.js) defers external scripts, so sadhu-events.js runs
+    // after this inline block: render once the document has parsed and deferred scripts have run.
+    function renderShows() {
       var data = window.TSC_SADHU_EVENTS;
       var box = document.getElementById('shows');
       if (!data || !box) return;
@@ -240,7 +242,9 @@
           '<p class="show__credit">Photo: <a href="' + e.creditUrl + '" target="_blank" rel="noopener">' + e.credit + '</a></p></li>';
       }).join('');
       box.hidden = false;
-    })();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderShows);
+    else renderShows();
   </script>
 </body>
 </html>

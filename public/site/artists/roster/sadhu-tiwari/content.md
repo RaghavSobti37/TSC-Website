@@ -9,7 +9,8 @@ Bringing India's devotional heritage and regional folk soul into contemporary ci
 ## Highlights
 
 - Best Music Director, Jagran Film Festival Awards 2026 (Hanuman Ansh)
-- "Parvati" (Hanuman Ansh): 364M+ plays on YouTube Music; No. 1 on India's YouTube Daily Music Charts, No. 2 globally
+- "Parvati" (Hanuman Ansh): 1B+ plays across social media; No. 1 on India's YouTube Daily Music Charts, No. 2 globally
+- 4.5M+ monthly Spotify listeners
 - 418M+ plays across his five Hanuman Ansh songs: Parvati, Aavagaman, Hey Kharari, Bajrang Baanka, Saasa Haale
 - Performed "Parvati" at Bhajan Clubbing, New Delhi, with Prime Minister Narendra Modi on the khanjari
 - Performed "Awadhiya Ke Raja" (Nayyi Navelli) at Ram Ki Paidi, Ayodhya

@@ -4,6 +4,7 @@
  * 2. Whole photos in The Artist cards and the milestone timeline (no cropping).
  * 3. Upcoming events section (markup injected by /js/pages/sadhu-tiwari.animations.js).
  * 4. Phone and tablet layout (<= 1024px), replacing the template's scaled-down desktop hero.
+ * 5. Hero portrait hover: the spiral pattern fades and the photo shows without its tint.
  * "html body[data-page][class]" outranks the shared yugm phone sheet (body[data-page="yugm"] #id).
  */
 :root {
@@ -673,4 +674,30 @@ a.tsc-sadhu-events__tickets:hover { background: var(--sadhu-cream); color: var(-
     font-size: 20px !important;
     white-space: nowrap !important;
   }
+}
+
+/* ---------- 5. Hero portrait hover ---------- */
+/* The portrait is soft-light blended into the brown hero, which tints it. The blend moves from the
+   wrapper to the photo itself so an untinted copy (img.tsc-hero-true, added by
+   /js/pages/sadhu-tiwari.animations.js) can fade in over it. Hovering the photo puts
+   .tsc-hero-hover on the hero section: the spiral pattern (#bgImg_) fades and the copy shows. */
+html body[data-page][class] #comp-mqhqa6y01 { mix-blend-mode: normal !important; }
+html body[data-page][class] #comp-mqhqa6y01 picture { position: relative; display: block; width: 100%; height: 100%; }
+html body[data-page][class] #comp-mqhqa6y01 picture > img { mix-blend-mode: soft-light; transition: opacity 0.6s ease; }
+html body[data-page][class] #comp-mqhqa6y01 picture > img.tsc-hero-true {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal;
+  opacity: 0;
+  pointer-events: none;
+}
+html body[data-page][class] #bgImg_comp-mqhqa6xg { transition: opacity 0.6s ease, transform 0s; }
+html body[data-page][class] #comp-mqhqa6xg.tsc-hero-hover #bgImg_comp-mqhqa6xg { opacity: 0.015 !important; }
+html body[data-page][class] #comp-mqhqa6xg.tsc-hero-hover #comp-mqhqa6y01 picture > img.tsc-hero-true { opacity: 1; }
+html body[data-page][class] #comp-mqhqa6xg.tsc-hero-hover #comp-mqhqa6y01 picture > img:not(.tsc-hero-true) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html body[data-page][class] #comp-mqhqa6y01 picture > img,
+  html body[data-page][class] #bgImg_comp-mqhqa6xg { transition: none; }
 }

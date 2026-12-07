@@ -119,6 +119,33 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
   }
   window.addEventListener('resize', fitCards);
 
+  // Hero portrait hover: an untinted copy of the photo sits over the soft-light one; hovering the
+  // photo fades the copy in and the spiral pattern down (styles in /css/pages/sadhu-tiwari.css, section 5).
+  function applyHeroHover() {
+    var section = document.getElementById('comp-mqhqa6xg');
+    var host = document.getElementById('comp-mqhqa6y01');
+    var img = host && host.querySelector('picture > img:not(.tsc-hero-true)');
+    if (!section || !img) return;
+    var copy = host.querySelector('img.tsc-hero-true');
+    if (!copy) {
+      copy = document.createElement('img');
+      copy.className = 'tsc-hero-true';
+      copy.alt = '';
+      copy.setAttribute('aria-hidden', 'true');
+      copy.decoding = 'async';
+      img.parentNode.insertBefore(copy, img.nextSibling);
+    }
+    var src = img.getAttribute('src');
+    if (src && copy.getAttribute('src') !== src) copy.setAttribute('src', src);
+    copy.style.objectFit = img.style.objectFit || 'cover';
+    copy.style.objectPosition = img.style.objectPosition;
+    if (!host.__tscHeroHover) {
+      host.__tscHeroHover = true;
+      host.addEventListener('mouseenter', function () { section.classList.add('tsc-hero-hover'); });
+      host.addEventListener('mouseleave', function () { section.classList.remove('tsc-hero-hover'); });
+    }
+  }
+
   // Upcoming events (list lives in /js/sadhu-events.js, shared with the link tree).
   function applyEvents() {
     var data = window.TSC_SADHU_EVENTS;
@@ -198,7 +225,7 @@ window.__pageRevealPromise && window.__pageRevealPromise.then(function() {
     });
   }
 
-  function apply() { applyImages(); applyBackdrops(); fitCards(); applyVideo(); applyIcons(); applyEvents(); applyAnchor(); applyLinkTree(); }
+  function apply() { applyImages(); applyHeroHover(); applyBackdrops(); fitCards(); applyVideo(); applyIcons(); applyEvents(); applyAnchor(); applyLinkTree(); }
   function boot() {
     apply();
     [100, 400, 1000, 2500, 5000, 8000].forEach(function (d) { setTimeout(apply, d); });

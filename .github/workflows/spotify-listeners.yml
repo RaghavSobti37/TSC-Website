@@ -1,0 +1,53 @@
+# Every other day, refresh Sadhu Tiwari's monthly Spotify listener figure
+# (scripts/update-spotify-listeners.cjs) and push a commit only if it changed.
+# The push to main triggers the usual Vercel deploy.
+name: Update Spotify listeners
+
+on:
+  schedule:
+    - cron: '30 3 */2 * *' # 09:00 IST, every second day of the month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spotify-listeners
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The repo is large; fetch only the files this job reads and writes.
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/update-spotify-listeners.cjs
+            /api/_lib/bookingArtists.cjs
+            /public/pages/sadhu-tiwari.html
+            /public/links/sadhu-tiwari.html
+            /public/book/sadhu-tiwari/index.html
+            /public/site/artists/roster/sadhu-tiwari/content.md
+            /public/assets/mirror/siteassets.parastorage.com/pages/pages/thunderbolt/*5ad7b1a0c0de4e3a9b1e5ad7b1a0c0de*
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read Spotify and update the site files
+        run: node scripts/update-spotify-listeners.cjs
+
+      - name: Commit and push if the figure changed
+        run: |
+          if git diff --quiet; then
+            echo "Figure unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update Sadhu Tiwari monthly Spotify listeners"
+          git push

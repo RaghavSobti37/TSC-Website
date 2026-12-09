@@ -24,7 +24,7 @@ module.exports = [
     highlights: [
       'Best Music Director, Jagran Film Festival Awards 2026 (Hanuman Ansh)',
       '1B+ plays on Hanuman Ansh’s “Parvati” across social media',
-      '4.5M+ monthly listeners on Spotify',
+      '4.4M+ monthly listeners on Spotify',
     ],
     formats: [
       'Concerts and music festivals',

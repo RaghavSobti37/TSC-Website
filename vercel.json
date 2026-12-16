@@ -4,6 +4,10 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/api/talent-apply",
+      "destination": "/api/leads?kind=talent"
+    },
+    {
       "source": "/api/admin/enquiries",
       "destination": "/api/admin/subscribers?kind=bookings"
     },

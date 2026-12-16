@@ -7,7 +7,18 @@ const {
   trim,
 } = require('./_lib/taskmaster.cjs');
 
+// Vercel Hobby allows 12 functions, so /api/talent-apply (rewritten to /api/leads?kind=talent) shares this one.
+function isTalentRequest(req) {
+  try {
+    const url = new URL(req.url || '', 'http://local');
+    return url.pathname === '/api/talent-apply' || url.searchParams.get('kind') === 'talent';
+  } catch (e) {
+    return false;
+  }
+}
+
 module.exports = async function leads(req, res) {
+  if (isTalentRequest(req)) return require('./_lib/talentApply.cjs')(req, res);
   if (req.method === 'OPTIONS') return sendJson(res, 204, {});
   if (req.method !== 'POST') return sendJson(res, 405, { success: false, error: 'Method not allowed' });
 

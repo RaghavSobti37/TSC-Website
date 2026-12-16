@@ -11,7 +11,7 @@ const apiRoutes = new Map([
   ['/api/query', '../api/query.js'],
   ['/api/artist-path', '../api/artist-path.js'],
   ['/api/leads', '../api/leads.js'],
-  ['/api/talent-apply', '../api/talent-apply.js'],
+  ['/api/talent-apply', '../api/leads.js'],
   ['/api/newsletter', '../api/newsletter.js'],
   ['/api/reviews', '../api/reviews.js'],
   ['/api/reviews02', '../api/reviews02.js'],

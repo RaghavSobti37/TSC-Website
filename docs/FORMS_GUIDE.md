@@ -20,7 +20,7 @@ Local Taskmaster: `http://127.0.0.1:5000`.
 | Masterclass Review 01 | `/masterclass-review01` | `forms.js` → `review01` | [`api/reviews.js`](../api/reviews.js) | `POST /api/webhooks/masterclass-review` | Reviews store. |
 | Masterclass Review 02 | `/masterclass-review02` | `forms.js` → `review02` | [`api/reviews02.js`](../api/reviews02.js) | same family | Reviews store. |
 | Classical Review | `/classicalreview` | `forms.js` → `classicalReview` | [`api/reviews.js`](../api/reviews.js) | same family | Reviews store. |
-| Hiring (unlisted) | `/hiring` | `forms.js` → `talentApp` | [`api/talent-apply.js`](../api/talent-apply.js) | none | Own MongoDB collection `talentapplications` (via [`api/_lib/talentApplications.cjs`](../api/_lib/talentApplications.cjs)), a Google Sheet copy, and a thank-you email to the applicant. Not linked from nav or sitemap; `noindex`. |
+| Hiring (unlisted) | `/hiring` | `forms.js` → `talentApp` | `/api/talent-apply` → [`api/leads.js`](../api/leads.js) (rewrite `?kind=talent`) → [`api/_lib/talentApply.cjs`](../api/_lib/talentApply.cjs) | none | Own MongoDB collection `talentapplications` (via [`api/_lib/talentApplications.cjs`](../api/_lib/talentApplications.cjs)), a Google Sheet copy, and a thank-you email to the applicant. Not linked from nav or sitemap; `noindex`. |
 
 Shared forwarder: [`api/_lib/taskmaster.cjs`](../api/_lib/taskmaster.cjs).
 
@@ -73,7 +73,7 @@ Expected without secrets: `*_WEBHOOK_SECRET is not set` (route wiring OK; env mi
 
 Unlisted page (no nav link, `noindex`, not in sitemaps). Roles: Graphic Designer, Video Editor, Videographer + Photographer; role questions show/hide with `showIf` in `forms.js`.
 
-Submit flow in `api/talent-apply.js`: validate → save to MongoDB (`NEWSLETTER_MONGODB_URI`, db `BOOKINGS_DB_NAME`, collection `talentapplications`) → copy to Google Sheet → thank-you email. Sheet copy and email are best-effort: a failure there is logged and never fails the application.
+Submit flow in `api/_lib/talentApply.cjs` (shares the `api/leads.js` function because the Vercel Hobby plan caps projects at 12 functions): validate → save to MongoDB (`NEWSLETTER_MONGODB_URI`, db `BOOKINGS_DB_NAME`, collection `talentapplications`) → copy to Google Sheet → thank-you email. Sheet copy and email are best-effort: a failure there is logged and never fails the application.
 
 | Variable | Use |
 |----------|-----|

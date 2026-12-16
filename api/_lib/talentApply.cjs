@@ -1,5 +1,5 @@
-const { readJsonBody, sendJson } = require('./_lib/taskmaster.cjs');
-const talent = require('./_lib/talentApplications.cjs');
+const { readJsonBody, sendJson } = require('./taskmaster.cjs');
+const talent = require('./talentApplications.cjs');
 
 module.exports = async function talentApply(req, res) {
   if (req.method === 'OPTIONS') return sendJson(res, 204, {});

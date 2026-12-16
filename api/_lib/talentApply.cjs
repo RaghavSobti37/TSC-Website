@@ -22,7 +22,7 @@ module.exports = async function talentApply(req, res) {
           await col.deleteOne({ _id: r.insertedId });
           out.write = 'ok';
         } catch (werr) {
-          out.write = `${(werr && werr.name) || 'Error'}:${(werr && werr.codeName) || (werr && werr.code) || ''}`;
+          out.write = `${(werr && werr.name) || 'Error'}:${(werr && werr.codeName) || (werr && werr.code) || ''}:${String((werr && werr.message) || '').replace(/mongodb(\+srv)?:\/\/\S+/g, '<uri>').slice(0, 220)}`;
         }
       }
     } catch (err) {

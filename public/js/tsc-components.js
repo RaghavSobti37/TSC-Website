@@ -2094,7 +2094,7 @@
       '<div class="tsc-artist-path-thanks">' +
       '<p class="tsc-artist-path-check" aria-hidden="true">✓</p>' +
       '<h2>Thank You for Applying!</h2>' +
-      '<p>Your application is in. The team will review it and get back to you. We have also sent a confirmation to your email.</p>' +
+      '<p>Your application is in. The team will review it and get back to you.</p>' +
       '<a class="tsc-submit" href="/">Explore The Shakti Collective</a>' +
       '</div>';
     form.replaceWith(panel);

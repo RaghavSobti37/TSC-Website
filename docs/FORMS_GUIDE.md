@@ -2,7 +2,7 @@
 
 Where each public form submits, and where the data lands.
 
-**Iron rule:** there is **no Google Sheets** pipeline for these forms. All production destinations are **CoreKnot / Taskmaster** (MongoDB collections via webhook routes on `https://taskmaster-jfw0.onrender.com`).
+**Iron rule:** there is **no Google Sheets** pipeline for these forms (the one exception is the unlisted `/hiring` form below). All production destinations are **CoreKnot / Taskmaster** (MongoDB collections via webhook routes on `https://taskmaster-jfw0.onrender.com`).
 
 Local Taskmaster: `http://127.0.0.1:5000`.
 
@@ -20,6 +20,7 @@ Local Taskmaster: `http://127.0.0.1:5000`.
 | Masterclass Review 01 | `/masterclass-review01` | `forms.js` → `review01` | [`api/reviews.js`](../api/reviews.js) | `POST /api/webhooks/masterclass-review` | Reviews store. |
 | Masterclass Review 02 | `/masterclass-review02` | `forms.js` → `review02` | [`api/reviews02.js`](../api/reviews02.js) | same family | Reviews store. |
 | Classical Review | `/classicalreview` | `forms.js` → `classicalReview` | [`api/reviews.js`](../api/reviews.js) | same family | Reviews store. |
+| Hiring (unlisted) | `/hiring` | `forms.js` → `talentApp` | [`api/talent-apply.js`](../api/talent-apply.js) | none | Own MongoDB collection `talentapplications` (via [`api/_lib/talentApplications.cjs`](../api/_lib/talentApplications.cjs)), a Google Sheet copy, and a thank-you email to the applicant. Not linked from nav or sitemap; `noindex`. |
 
 Shared forwarder: [`api/_lib/taskmaster.cjs`](../api/_lib/taskmaster.cjs).
 
@@ -65,3 +66,17 @@ On failure the UI shows the API error string, or: `Form route missing. Please em
 Handlers under `api/*.js` are Vercel serverless. Smoke them on a Vercel preview/prod deploy, or by `require()`-ing the handler with webhook secrets set.
 
 Expected without secrets: `*_WEBHOOK_SECRET is not set` (route wiring OK; env missing).
+
+---
+
+## Hiring form (`/hiring`)
+
+Unlisted page (no nav link, `noindex`, not in sitemaps). Roles: Graphic Designer, Video Editor, Videographer + Photographer; role questions show/hide with `showIf` in `forms.js`.
+
+Submit flow in `api/talent-apply.js`: validate → save to MongoDB (`NEWSLETTER_MONGODB_URI`, db `BOOKINGS_DB_NAME`, collection `talentapplications`) → copy to Google Sheet → thank-you email. Sheet copy and email are best-effort: a failure there is logged and never fails the application.
+
+| Variable | Use |
+|----------|-----|
+| `NEWSLETTER_MONGODB_URI` | Required. Shared Mongo connection. |
+| `TALENT_SHEET_WEBHOOK_URL` | Optional. Google Apps Script web-app URL attached to the responses Sheet. |
+| `AUTO_MAILER_API_URL`, `AUTO_MAILER_INTERNAL_TOKEN` | Optional. Same Auto-Mailer used by booking alerts; sends the applicant thank-you email. |

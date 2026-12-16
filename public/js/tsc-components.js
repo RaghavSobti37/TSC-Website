@@ -1570,6 +1570,31 @@
   }
 
   function fieldMarkup(field, formName, shared) {
+    var markup = fieldMarkupBase(field, formName, shared);
+    if (!field.showIf) return markup;
+    // Conditional field: hidden (and its inputs disabled) until the controlling field matches.
+    return '<div class="tsc-show-if" style="display:none" hidden data-show-if-field="' + escapeHtml(field.showIf.field) + '" data-show-if-values="' + escapeHtml((field.showIf.values || []).join('|')) + '">' + markup + '</div>';
+  }
+
+  function applyShowIf(form) {
+    if (!form) return;
+    form.querySelectorAll('.tsc-show-if').forEach(function (wrap) {
+      var checked = form.querySelector('[name="' + wrap.dataset.showIfField + '"]:checked');
+      var show = !!checked && wrap.dataset.showIfValues.split('|').indexOf(checked.value) !== -1;
+      wrap.hidden = !show;
+      wrap.style.display = show ? 'contents' : 'none';
+      wrap.querySelectorAll('input, select, textarea').forEach(function (input) { input.disabled = !show; });
+    });
+  }
+
+  function bindShowIf(form) {
+    if (!form || form.dataset.showIfBound || !form.querySelector('.tsc-show-if')) return;
+    form.dataset.showIfBound = 'true';
+    form.addEventListener('change', function () { applyShowIf(form); });
+    applyShowIf(form);
+  }
+
+  function fieldMarkupBase(field, formName, shared) {
     var id = 'tsc-' + formName + '-' + slug(field.label);
     var required = field.required ? ' required' : '';
     var ariaRequired = field.required ? ' aria-required="true"' : '';
@@ -1620,9 +1645,9 @@
       return '<form class="tsc-local-form tsc-multistep-form" data-tsc-form="' + name + '">' +
         '<h2>' + escapeHtml(def.title) + '</h2>' +
         '<div class="tsc-step-nav" aria-label="Form progress">' +
-        '<span class="tsc-step-badge is-active" data-step-badge="1">Step 1: Personal</span>' +
-        '<span class="tsc-step-badge" data-step-badge="2">Step 2: Craft & Story</span>' +
-        '<span class="tsc-step-badge" data-step-badge="3">Step 3: Vision</span>' +
+        '<span class="tsc-step-badge is-active" data-step-badge="1">' + escapeHtml((def.stepLabels || [])[0] || 'Step 1: Personal') + '</span>' +
+        '<span class="tsc-step-badge" data-step-badge="2">' + escapeHtml((def.stepLabels || [])[1] || 'Step 2: Craft & Story') + '</span>' +
+        '<span class="tsc-step-badge" data-step-badge="3">' + escapeHtml((def.stepLabels || [])[2] || 'Step 3: Vision') + '</span>' +
         '</div>' +
         '<div class="tsc-form-step is-active" data-step="1">' +
         '<div class="tsc-form-grid">' + step1Fields.map(function (f) { return fieldMarkup(f, name, shared || {}); }).join('') + '</div>' +
@@ -1652,6 +1677,7 @@
       artistPath: '/api/artist-path',
       collabQuery: '/api/leads',
       affiliateApp: '/api/leads',
+      talentApp: '/api/talent-apply',
       review01: '/api/reviews',
       review02: '/api/reviews02',
       classicalReview: '/api/reviews'
@@ -1829,6 +1855,24 @@
         lookingFor: values['what-are-you-looking-for'],
         campaignType: values['collaboration-type'],
         source: 'tsc-website-collab'
+      };
+    }
+    if (name === 'talentApp') {
+      return {
+        firstName: values['first-name'],
+        lastName: values['last-name'],
+        email: values.email,
+        phone: phoneWithCountryCode(values['country-code'], values.phone),
+        city: values.city,
+        portfolio: values.portfolio,
+        socialLink: values['social-link'],
+        experience: values.experience,
+        status: values.status,
+        availability: values.availability,
+        expectedPay: values['expected-pay'],
+        role: values.role,
+        answers: values,
+        source: 'tsc-website-hiring'
       };
     }
     if (name === 'affiliateApp') {
@@ -2041,6 +2085,24 @@
     } catch (e) { }
   }
 
+  function renderTalentSuccess(form) {
+    if (!form) return;
+    var panel = document.createElement('div');
+    panel.className = 'tsc-artist-path-result';
+    panel.setAttribute('role', 'status');
+    panel.innerHTML =
+      '<div class="tsc-artist-path-thanks">' +
+      '<p class="tsc-artist-path-check" aria-hidden="true">✓</p>' +
+      '<h2>Thank You for Applying!</h2>' +
+      '<p>Your application is in. The team will review it and get back to you. We have also sent a confirmation to your email.</p>' +
+      '<a class="tsc-submit" href="/">Explore The Shakti Collective</a>' +
+      '</div>';
+    form.replaceWith(panel);
+    try {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { }
+  }
+
   function bindLocalSubmit(form) {
     if (!form || form.dataset.bound) return;
     form.dataset.bound = 'true';
@@ -2072,6 +2134,10 @@
         if (!response.ok || body.success !== true) throw new Error(body.error || body.message || 'Submission failed');
         if (name === 'artistPath') {
           renderArtistPathSuccess(form, payload);
+          return;
+        }
+        if (name === 'talentApp') {
+          renderTalentSuccess(form);
           return;
         }
         setFormStatus(form, body.message || 'Successfully submitted. We will follow up soon.', 'success');
@@ -3063,11 +3129,14 @@
 
   function mountStandaloneForm(target, def, name, shared) {
     if (!target) return;
+    // Timed hydration passes call this repeatedly; a form that opts in keeps what the person typed.
+    if (def.keepOnRemount && target.dataset.tscFormMounted === name && target.querySelector('form, .tsc-artist-path-result')) return;
     target.dataset.tscFormMounted = name;
     target.innerHTML = formMarkup(def, name, shared);
     var form = target.querySelector('form');
     bindChoiceState(form);
     bindDatePickers(form);
+    bindShowIf(form);
     if (def.multiStep) bindMultiStepNav(form);
     bindLocalSubmit(form);
   }

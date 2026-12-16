@@ -11,6 +11,7 @@ const apiRoutes = new Map([
   ['/api/query', '../api/query.js'],
   ['/api/artist-path', '../api/artist-path.js'],
   ['/api/leads', '../api/leads.js'],
+  ['/api/talent-apply', '../api/talent-apply.js'],
   ['/api/newsletter', '../api/newsletter.js'],
   ['/api/reviews', '../api/reviews.js'],
   ['/api/reviews02', '../api/reviews02.js'],
@@ -53,6 +54,7 @@ const pageRoutes = new Map([
   ['/resources', '/pages/resources.html'],
   ['/academy', '/pages/academy.html'],
   ['/affiliate', '/pages/affiliate.html'],
+  ['/hiring', '/pages/hiring.html'],
   ['/links/sadhu-tiwari', '/links/sadhu-tiwari.html'],
   ['/admin', '/admin/index.html'],
 ]);

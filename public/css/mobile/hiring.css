@@ -1,0 +1,9 @@
+@media (max-width: 767px) {
+  body[data-page="hiring"] main {
+    overflow-x: clip !important;
+  }
+
+  body[data-page="hiring"] .tsc-local-form {
+    margin: 0 !important;
+  }
+}

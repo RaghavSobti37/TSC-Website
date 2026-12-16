@@ -204,6 +204,10 @@
       "destination": "/pages/affiliate-apply.html"
     },
     {
+      "source": "/hiring",
+      "destination": "/pages/hiring.html"
+    },
+    {
       "source": "/forms/affiliate",
       "destination": "/pages/affiliate-apply.html"
     },

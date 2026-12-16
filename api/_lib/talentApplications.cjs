@@ -1,11 +1,11 @@
 /**
- * Hiring applications (/hiring). Kept by the site itself in MongoDB, mirrored to a
- * Google Sheet (Apps Script web link), and the applicant gets a thank-you email.
- * Collection: <BOOKINGS_DB_NAME, default tsc_website>.talentapplications
- * Env: NEWSLETTER_MONGODB_URI (shared Mongo), TALENT_SHEET_WEBHOOK_URL (optional),
+ * Hiring applications (/hiring). Sent to CoreKnot/Taskmaster as a CRM lead (the same
+ * contact-lead webhook the collab and affiliate forms use), mirrored to a Google Sheet
+ * (Apps Script web link), and the applicant gets a thank-you email.
+ * Env: ARTIST_ENQUIRY_WEBHOOK_SECRET (required, shared with /api/leads),
+ *      TALENT_SHEET_WEBHOOK_URL (optional),
  *      AUTO_MAILER_API_URL + AUTO_MAILER_INTERNAL_TOKEN (optional, same as booking alerts).
  */
-const { isConfigured: mongoConfigured, getClient } = require('./mongo.cjs');
 
 const ROLES = ['Graphic Designer', 'Video Editor', 'Videographer + Photographer'];
 const ROLE_PREFIX = { 'Graphic Designer': 'd', 'Video Editor': 'v', 'Videographer + Photographer': 'p' };
@@ -59,12 +59,43 @@ function build(body) {
   return { rec };
 }
 
-async function save(rec) {
-  const client = await getClient();
-  const col = client.db((process.env.BOOKINGS_DB_NAME || 'tsc_website').trim()).collection('talentapplications');
-  const now = new Date();
-  const r = await col.insertOne({ ...rec, status_review: 'new', createdAt: now, updatedAt: now });
-  return r.insertedId;
+/** CRM lead payload for the existing contact-lead webhook (see api/leads.js). */
+function crmLead(rec) {
+  const opt = (label, v) => (v ? `${label}: ${v}` : null);
+  const lines = [
+    `Role: ${rec.role}`,
+    `City: ${rec.city}`,
+    `Experience: ${rec.experience || '-'} | Status: ${rec.status || '-'} | Availability: ${rec.availability || '-'}`,
+    opt('Expected pay', rec.expectedPay),
+    `Portfolio: ${rec.portfolio}`,
+    opt('Social', rec.socialLink),
+    '',
+    `Creative input: ${rec.creativeAnswer}`,
+    opt('Self-initiated work', rec.creativeLink),
+    '',
+    `Aesthetics: ${rec.aestheticAnswer}`,
+    '',
+    `Common sense: ${rec.commonSenseAnswer}`,
+    '',
+    `Tools: ${rec.tools.join(', ') || '-'} (level: ${rec.softwareLevel || '-'})`,
+    opt('AI use', rec.aiUse),
+    opt('AI work', rec.aiLink),
+    '',
+    `Why TSC: ${rec.whyTsc}`,
+    opt('Anything else', rec.anythingElse),
+  ].filter((l) => l !== null);
+  return {
+    source: 'TSC Website Hiring',
+    sourceSite: 'tsc-website',
+    submittedAt: new Date().toISOString(),
+    userType: `Hiring - ${rec.role}`,
+    name: `${rec.firstName} ${rec.lastName}`.trim(),
+    email: rec.email,
+    phone: rec.phone,
+    message: lines.join('\n'),
+    experience: rec.experience,
+    focusArea: rec.role,
+  };
 }
 
 /** One flat row for the Google Sheet. Reviewer score columns are left blank in the sheet. */
@@ -134,4 +165,4 @@ async function sendThankYou(rec) {
   }
 }
 
-module.exports = { build, save, syncSheet, sendThankYou, sheetRow, thankYouHtml, mongoConfigured };
+module.exports = { build, crmLead, syncSheet, sendThankYou, sheetRow, thankYouHtml };

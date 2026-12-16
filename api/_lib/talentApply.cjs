@@ -3,6 +3,23 @@ const talent = require('./talentApplications.cjs');
 
 module.exports = async function talentApply(req, res) {
   if (req.method === 'OPTIONS') return sendJson(res, 204, {});
+  // TEMPORARY DIAGNOSTIC (remove before merging to main): GET ...?diag=1 reports which settings exist and whether Mongo answers.
+  if (req.method === 'GET' && /[?&]diag=1/.test(req.url || '')) {
+    const out = {
+      mongoUri: talent.mongoConfigured(),
+      sheetUrl: Boolean((process.env.TALENT_SHEET_WEBHOOK_URL || '').trim()),
+      mailer: Boolean((process.env.AUTO_MAILER_API_URL || '').trim() && (process.env.AUTO_MAILER_INTERNAL_TOKEN || '').trim()),
+      dbName: Boolean((process.env.BOOKINGS_DB_NAME || '').trim()),
+    };
+    try {
+      const client = await require('./mongo.cjs').getClient();
+      await client.db('admin').command({ ping: 1 });
+      out.ping = 'ok';
+    } catch (err) {
+      out.ping = (err && err.name) || 'Error';
+    }
+    return sendJson(res, 200, out);
+  }
   if (req.method !== 'POST') return sendJson(res, 405, { success: false, error: 'Method not allowed' });
 
   let stage = 'read';

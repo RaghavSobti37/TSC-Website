@@ -15,6 +15,16 @@ module.exports = async function talentApply(req, res) {
       const client = await require('./mongo.cjs').getClient();
       await client.db('admin').command({ ping: 1 });
       out.ping = 'ok';
+      if (/[?&]write=1/.test(req.url || '')) {
+        try {
+          const col = client.db((process.env.BOOKINGS_DB_NAME || 'tsc_website').trim()).collection('talentapplications');
+          const r = await col.insertOne({ _diag: true, createdAt: new Date() });
+          await col.deleteOne({ _id: r.insertedId });
+          out.write = 'ok';
+        } catch (werr) {
+          out.write = `${(werr && werr.name) || 'Error'}:${(werr && werr.codeName) || (werr && werr.code) || ''}`;
+        }
+      }
     } catch (err) {
       out.ping = (err && err.name) || 'Error';
     }

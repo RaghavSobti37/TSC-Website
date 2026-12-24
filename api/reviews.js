@@ -4,6 +4,7 @@ const {
   resolveTaskmasterBaseUrl,
   readJsonBody,
   sendJson,
+  rateLimited,
 } = require('./_lib/taskmaster.cjs');
 
 const REQUIRED = [
@@ -31,6 +32,7 @@ async function handle(req, res, campaign) {
   }
 
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' });
+  if (rateLimited(req, 'reviews')) return sendJson(res, 429, { error: 'Too many requests. Please try again in a few minutes.' });
 
   try {
     const data = typeof req.body === 'object' && req.body ? req.body : await readJsonBody(req);

@@ -3,6 +3,7 @@ const {
   resolveWebhookUrl,
   readJsonBody,
   sendJson,
+  rateLimited,
 } = require('./_lib/taskmaster.cjs');
 const db = require('./_lib/newsletterDb.cjs');
 
@@ -35,6 +36,9 @@ function notifyTaskmaster(email, source) {
 module.exports = async function newsletter(req, res) {
   if (req.method !== 'POST') {
     return sendJson(res, 405, { success: false, error: 'Method not allowed' });
+  }
+  if (rateLimited(req, 'newsletter')) {
+    return sendJson(res, 429, { success: false, error: 'Too many requests. Please try again in a few minutes.' });
   }
   try {
     const body = typeof req.body === 'object' && req.body ? req.body : await readJsonBody(req);

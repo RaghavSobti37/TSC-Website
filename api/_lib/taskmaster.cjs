@@ -99,7 +99,35 @@ function trim(value) {
   return String(value ?? '').trim();
 }
 
+
+// Best-effort per-instance throttle for the public form endpoints (no shared store on
+// Vercel, so this only slows down bursts from one client; real visitors never hit it).
+const hits = new Map(); // `${bucket}:${ip}` -> { count, reset }
+
+function clientIp(req) {
+  const real = String((req.headers && req.headers['x-real-ip']) || '').trim();
+  if (real) return real;
+  return String((req.headers && req.headers['x-forwarded-for']) || (req.socket && req.socket.remoteAddress) || '')
+    .split(',')[0].trim();
+}
+
+function rateLimited(req, bucket, max = 10, windowMs = 10 * 60 * 1000) {
+  const now = Date.now();
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (v.reset <= now) hits.delete(k);
+  }
+  const key = `${bucket}:${clientIp(req)}`;
+  const entry = hits.get(key);
+  if (!entry || entry.reset <= now) {
+    hits.set(key, { count: 1, reset: now + windowMs });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > max;
+}
+
 module.exports = {
+  rateLimited,
   resolveTaskmasterBaseUrl,
   resolveWebhookUrl,
   forwardToTaskmaster,

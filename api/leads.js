@@ -3,6 +3,7 @@ const {
   resolveWebhookUrl,
   readJsonBody,
   sendJson,
+  rateLimited,
   normalizeIndiaPhone,
   trim,
 } = require('./_lib/taskmaster.cjs');
@@ -10,6 +11,9 @@ const {
 module.exports = async function leads(req, res) {
   if (req.method === 'OPTIONS') return sendJson(res, 204, {});
   if (req.method !== 'POST') return sendJson(res, 405, { success: false, error: 'Method not allowed' });
+  if (rateLimited(req, 'leads')) {
+    return sendJson(res, 429, { success: false, error: 'Too many requests. Please try again in a few minutes.' });
+  }
 
   try {
     const body = typeof req.body === 'object' && req.body ? req.body : await readJsonBody(req);

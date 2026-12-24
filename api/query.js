@@ -3,6 +3,7 @@ const {
   resolveWebhookUrl,
   readJsonBody,
   sendJson,
+  rateLimited,
   normalizeIndiaPhone,
   isValidEmail,
   isValidPhone,
@@ -32,6 +33,9 @@ const joinParts = (...parts) => parts.map(trim).filter(Boolean).join(' · ');
 module.exports = async function query(req, res) {
   if (req.method === 'OPTIONS') return sendJson(res, 204, {});
   if (req.method !== 'POST') return sendJson(res, 405, { success: false, error: 'Method not allowed' });
+  if (rateLimited(req, 'query')) {
+    return sendJson(res, 429, { success: false, error: 'Too many requests. Please try again in a few minutes.' });
+  }
 
   try {
     const body = typeof req.body === 'object' && req.body ? req.body : await readJsonBody(req);
@@ -39,16 +43,16 @@ module.exports = async function query(req, res) {
       return sendJson(res, 400, { success: false, error: 'Empty request body' });
     }
 
-    const name = trim(body.name);
-    const email = trim(body.email).toLowerCase();
+    const name = trim(body.name).slice(0, 120);
+    const email = trim(body.email).toLowerCase().slice(0, 254);
     const phone = normalizeIndiaPhone(body.phone || body.mobile);
     if (!name) return sendJson(res, 400, { success: false, error: 'Name is required' });
     if (!isValidEmail(email)) return sendJson(res, 400, { success: false, error: 'Valid email is required' });
     if (!isValidPhone(phone)) return sendJson(res, 400, { success: false, error: 'Valid phone is required' });
 
     const artist = resolveArtist(body);
-    const organization = trim(body.company || body.organization);
-    const eventType = trim(body.eventType || body.collabType || body.collaborationType);
+    const organization = trim(body.company || body.organization).slice(0, 200);
+    const eventType = trim(body.eventType || body.collabType || body.collaborationType).slice(0, 120);
     const eventDate = trim(body.eventDate).slice(0, 40);
     const city = trim(body.city).slice(0, 200);
     const audience = trim(body.audience || body.scale || body.scaleReach).slice(0, 120);

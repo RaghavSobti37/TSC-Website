@@ -10,6 +10,9 @@
 const FROM = 'The Shakti Collective <helloworld@theshakticollective.in>';
 const TIMEOUT_MS = 8000;
 
+// Visitor input goes into the subject: keep it to one line so it cannot add mail headers.
+const oneLine = (v, max) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+
 const esc = (v) => String(v == null ? '' : v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -55,7 +58,7 @@ async function send(booking) {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       body: JSON.stringify({
         to: recipients(),
-        subject: `Booking request: ${booking.artist} — ${booking.name}${booking.city ? ', ' + booking.city : ''}`,
+        subject: oneLine(`Booking request: ${booking.artist} — ${booking.name}${booking.city ? ', ' + booking.city : ''}`, 250),
         html: render(booking),
         from: FROM,
         source: 'tsc-website',
